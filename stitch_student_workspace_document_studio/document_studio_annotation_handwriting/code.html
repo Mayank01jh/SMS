@@ -1,0 +1,1148 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-background": "#191c1e",
+          "surface-container-lowest": "#ffffff",
+          "on-surface-variant": "#3d4947",
+          "inverse-surface": "#2d3133",
+          "on-surface": "#191c1e",
+          "error": "#ba1a1a",
+          "tertiary-fixed-dim": "#c1c7cf",
+          "surface-container": "#eceef0",
+          "on-error": "#ffffff",
+          "secondary": "#565e74",
+          "surface-variant": "#e0e3e5",
+          "on-tertiary-container": "#fcfcff",
+          "secondary-fixed": "#dae2fd",
+          "on-primary-fixed-variant": "#005049",
+          "on-secondary-container": "#5c647a",
+          "surface-dim": "#d8dadc",
+          "primary-container": "#008378",
+          "primary": "#00685f",
+          "tertiary": "#565d63",
+          "on-primary": "#ffffff",
+          "on-tertiary-fixed": "#161c22",
+          "primary-fixed-dim": "#6bd8cb",
+          "surface-container-high": "#e6e8ea",
+          "inverse-on-surface": "#eff1f3",
+          "primary-fixed": "#89f5e7",
+          "surface-container-low": "#f2f4f6",
+          "surface-tint": "#006a61",
+          "on-primary-fixed": "#00201d",
+          "on-error-container": "#93000a",
+          "on-tertiary": "#ffffff",
+          "on-primary-container": "#f4fffc",
+          "on-tertiary-fixed-variant": "#41474e",
+          "surface-bright": "#f7f9fb",
+          "error-container": "#ffdad6",
+          "secondary-fixed-dim": "#bec6e0",
+          "on-secondary": "#ffffff",
+          "tertiary-container": "#6f757c",
+          "outline-variant": "#bcc9c6",
+          "background": "#f7f9fb",
+          "on-secondary-fixed": "#131b2e",
+          "surface-container-highest": "#e0e3e5",
+          "secondary-container": "#dae2fd",
+          "outline": "#6d7a77",
+          "on-secondary-fixed-variant": "#3f465c",
+          "surface": "#f7f9fb",
+          "tertiary-fixed": "#dde3eb",
+          "inverse-primary": "#6bd8cb"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "margin-mobile": "1rem",
+          "gutter-mobile": "1rem",
+          "space-xs": "0.25rem",
+          "space-md": "1rem",
+          "gutter": "1.5rem",
+          "space-lg": "1.5rem",
+          "space-xl": "2.5rem",
+          "margin": "2rem"
+        },
+        "fontFamily": {
+          "headline-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-xl-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "label-lg": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "headline-lg-mobile": [
+            "22px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl-mobile": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "500"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased" style="font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-margin"><div class="flex items-center gap-space-md w-64"><img alt="DocuEd Studio Logo" class="h-8 w-8 object-contain rounded-md" src="https://lh3.googleusercontent.com/aida/ALJJyrCwBB6TUuZwVqsl10L2B7i4_9-4R2vAWjh7xclkPhQekNhU2y_WNuBb1MmjJPFH3lqJ00LE38z3r5Af_nRXEY1foAPcw4H3oUWhpmqP4QgdjQ2zU91o9TM8uqdKsnWv8pI0kPxxOPn6vmC5NXuR0XlvQGvJK5zVIaakA6pZXYv2USKEmPIuyGMy8CXtt4FdqYDZ9PDCDesKdsIO0X_9WraMd3bmr1JtVIdrb0133Di-"><span class="font-headline-md text-headline-md tracking-tight text-primary font-bold" style="color: rgb(234, 30, 28);">DocuEd Studio</span></div><div class="flex-1 max-w-xl mx-space-xl"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-space-md text-outline select-none text-[20px]">search</span><input class="w-full h-10 pl-11 pr-space-md bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface placeholder-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search documents, courses, annotations..." type="text"></div></div><div class="flex items-center gap-space-md"><button aria-label="Notifications" class="relative p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" style="background-color: rgb(234, 30, 28);"></span></button><button aria-label="Academic Calendar" class="p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"><span class="material-symbols-outlined text-[22px]">event_upcoming</span></button><div class="flex items-center gap-space-sm pl-space-sm"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_1px_3px_rgba(15,23,42,0.08)]" src="https://lh3.googleusercontent.com/aida/ALJJyrAz2coE1fXSB8cVmHo_WSDZci1FpW2R7u_AQzuk8Mb5FJkTEs2oGADGq24NERWhUoO1dFt2P3mdHupCZAiZTTZs13uJcCM9C-ORfXjmYIdrpZtOg-iKcSxWnJUvYW50WB38ElR0JRAhuakF_UwKYS71_eiPqb5MyCq-LZJlURTmtlF3ZBeNLShGGqqb7vCrFlkft3pDGsuFpoLdVfnHvHi4CumBSzVOqOvSlH2MkP0"><div class="hidden md:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface leading-tight">Elena Rostova</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Student Fellow</span></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.02)] z-40 flex flex-col justify-between py-space-lg px-space-md"><div class="flex flex-col gap-space-xs"><div class="px-space-md py-space-xs mb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Workspace</span></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label-lg text-label-lg">Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="courses" href="#"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="font-label-lg text-label-lg">Courses</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="assignments" href="#"><span class="material-symbols-outlined text-[20px]">assignment</span><span class="font-label-lg text-label-lg">Assignments</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-2.5 transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm" data-path="document-studio" href="#" style="background-color: rgb(234, 30, 28); color: rgb(255, 255, 255);"><span class="material-symbols-outlined text-[20px]">edit_document</span><span class="font-label-lg text-label-lg">Document Studio</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="submissions-tracker" href="#"><span class="material-symbols-outlined text-[20px]">task_alt</span><span class="font-label-lg text-label-lg">Submissions &amp; Tracker</span></a></nav></div><div class="flex flex-col gap-space-xs"><div class="px-space-md py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Preferences</span></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-label-lg text-label-lg">Settings</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="help-support" href="#"><span class="material-symbols-outlined text-[20px]">help</span><span class="font-label-lg text-label-lg">Help &amp; Support</span></a></nav><div class="mt-space-md pt-space-md bg-surface-container-low rounded-xl p-space-md flex items-center justify-between"><div class="flex flex-col"><span class="font-label-sm text-label-sm font-semibold text-on-surface">Cloud Sync</span><span class="font-body-sm text-body-sm text-on-surface-variant">All edits saved</span></div><span class="material-symbols-outlined text-primary text-[20px]" style="color: rgb(234, 30, 28);">cloud_done</span></div></div></aside><div class="pl-64"><main class="w-full min-h-screen pt-16 px-margin pb-margin bg-background">
+
+
+<div class="flex flex-col w-full">
+<!-- Top Workspace Toolbar Strip -->
+<header class="w-full bg-surface-container-lowest/85 backdrop-blur-xl rounded-xl shadow-sm mb-space-md p-space-md flex flex-col gap-space-sm border-none">
+<!-- Upper Row: Title, Status, Primary Output -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="flex items-center gap-space-xs px-2.5 py-1.5 bg-primary/10 rounded-lg text-primary" style="background-color: rgba(234, 30, 28, 0.1); color: rgb(234, 30, 28);">
+<span class="material-symbols-outlined text-[20px]">edit_document</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">CANVAS STUDIO</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<input class="font-headline-md text-headline-md tracking-tight text-on-surface bg-transparent hover:bg-surface-container-low px-2 py-1 rounded transition-colors focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none w-72 md:w-96 font-bold" title="Click to rename document" type="text" value="Physics_Lab4_Worksheet_Annotated.pdf">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Rename file">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="hidden lg:flex items-center gap-1.5 px-3 py-1 bg-surface-container-low rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse" style="background-color: rgb(234, 30, 28);"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Draft Saved 2 mins ago</span>
+</div>
+</div>
+<!-- Quick Action Controls -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<!-- Undo / Redo Group -->
+<div class="flex items-center bg-surface-container-low rounded-lg p-0.5 shadow-inner">
+<button class="p-1.5 rounded hover:bg-surface-container-lowest text-on-surface-variant hover:text-on-surface transition-all" id="btn-undo" title="Undo (Ctrl+Z)">
+<span class="material-symbols-outlined text-[18px]">undo</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container-lowest text-on-surface-variant hover:text-on-surface transition-all" id="btn-redo" title="Redo (Ctrl+Y)">
+<span class="material-symbols-outlined text-[18px]">redo</span>
+</button>
+</div>
+<!-- Zoom Control Group -->
+<div class="flex items-center bg-surface-container-low rounded-lg px-2 py-1 gap-1.5 text-on-surface">
+<button class="text-on-surface-variant hover:text-on-surface p-0.5 transition-all hover:scale-110 active:scale-95" id="zoom-out">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-label-sm text-label-sm w-11 text-center font-mono font-semibold" id="zoom-label">100%</span>
+<button class="text-on-surface-variant hover:text-on-surface p-0.5 transition-all hover:scale-110 active:scale-95" id="zoom-in">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<button class="ml-1 px-1.5 py-0.5 bg-surface-container-high rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all hover:scale-110 active:scale-95" id="zoom-fit" title="Fit sheet to viewport">
+            Fit
+          </button>
+</div>
+<!-- Page Navigator -->
+<div class="flex items-center bg-surface-container-low rounded-lg px-2 py-1 gap-1">
+<button class="text-on-surface-variant hover:text-on-surface p-0.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<span class="font-label-sm text-label-sm font-semibold px-1 text-on-surface">Page 1 of 3</span>
+<button class="text-on-surface-variant hover:text-on-surface p-0.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<!-- Layer Stack & Preview Mode -->
+<button class="p-2 bg-surface-container-low hover:bg-surface-container-high text-on-surface rounded-lg transition-colors flex items-center gap-1 font-label-md text-label-md" id="btn-layers" title="Layer Stack">
+<span class="material-symbols-outlined text-[18px]">layers</span>
+<span class="hidden sm:inline">Layers (4)</span>
+</button>
+<button class="p-2 bg-surface-container-low hover:bg-surface-container-high text-on-surface rounded-lg transition-colors flex items-center gap-1 font-label-md text-label-md" id="btn-preview-toggle">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span class="hidden sm:inline">Preview</span>
+</button>
+<!-- Primary Export Action -->
+<div class="relative group">
+<button class="bg-primary text-on-primary hover:bg-primary-container px-3.5 py-2 rounded-lg font-label-lg text-label-lg flex items-center gap-2 shadow-sm transition-all active:scale-95" style="background-color: rgb(234, 30, 28); color: rgb(255, 255, 255);">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>Export</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<div class="absolute right-0 top-full mt-1 w-44 bg-surface-container-lowest rounded-xl shadow-xl p-1.5 hidden group-hover:flex flex-col z-50">
+<button class="flex items-center gap-2 w-full text-left px-3 py-2 rounded-lg hover:bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-primary">picture_as_pdf</span>
+<span>Flattened PDF</span>
+</button>
+<button class="flex items-center gap-2 w-full text-left px-3 py-2 rounded-lg hover:bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-secondary">image</span>
+<span>High-Res PNG</span>
+</button>
+<button class="flex items-center gap-2 w-full text-left px-3 py-2 rounded-lg hover:bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-tertiary">print</span>
+<span>Print Direct</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Row: Quick Ingestion & Tool Dock -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs border-none">
+<div class="flex items-center gap-1.5 flex-wrap">
+<label class="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-low hover:bg-surface-container-high rounded-lg text-on-surface font-label-md text-label-md transition-colors shadow-sm">
+<input accept="image/*" class="hidden" id="upload-image-input" type="file">
+<span class="material-symbols-outlined text-[18px] text-primary">add_photo_alternate</span>
+<span>Upload Image</span>
+</label>
+<label class="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-low hover:bg-surface-container-high rounded-lg text-on-surface font-label-md text-label-md transition-colors shadow-sm">
+<input accept=".pdf,image/*" capture="environment" class="hidden" id="upload-scan-input" type="file">
+<span class="material-symbols-outlined text-[18px] text-secondary">document_scanner</span>
+<span>Upload Scanned Doc</span>
+</label>
+<label class="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-low hover:bg-surface-container-high rounded-lg text-on-surface font-label-md text-label-md transition-colors shadow-sm">
+<input accept="application/pdf" class="hidden" id="upload-pdf-input" type="file">
+<span class="material-symbols-outlined text-[18px] text-error">picture_as_pdf</span>
+<span>Upload PDF</span>
+</label>
+</div>
+<!-- Injection Shortcuts -->
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3.5 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary font-label-md text-label-md rounded-lg font-semibold transition-colors" id="quick-add-text" style="background-color: rgba(234, 30, 28, 0.1); color: rgb(234, 30, 28);">
+<span class="material-symbols-outlined text-[18px]">title</span>
+<span>Add Text Box</span>
+</button>
+<button class="flex items-center gap-1.5 px-3.5 py-1.5 bg-secondary-container hover:bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md rounded-lg font-semibold transition-colors" id="quick-add-handwriting">
+<span class="material-symbols-outlined text-[18px]">draw</span>
+<span>Add Handwriting Layer</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Split Studio Stage: Left Document Canvas, Right Editing Suite -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT: DOCUMENT VIEWPORT CANVAS (Columns 7 or 8) -->
+<div class="lg:col-span-7 xl:col-span-8 flex flex-col items-center">
+<!-- Floating Canvas Sticky Tool Strip -->
+<div class="mb-3 px-3.5 py-1.5 bg-surface-container-lowest/85 backdrop-blur-xl shadow-md rounded-full flex items-center gap-1.5 z-20">
+<button class="p-1.5 rounded-full hover:bg-surface-container-low text-primary transition-transform active:scale-95 hover:scale-110" title="Select / Move Tool">
+<span class="material-symbols-outlined text-[18px]">near_me</span>
+</button>
+<button class="p-1.5 rounded-full bg-primary/10 text-primary" title="Text Insertion" style="background-color: rgba(234, 30, 28, 0.15); color: rgb(234, 30, 28);">
+<span class="material-symbols-outlined text-[18px]">text_fields</span>
+</button>
+<button class="p-1.5 rounded-full hover:bg-surface-container-low text-on-surface-variant hover:scale-110 active:scale-95" title="Handwriting Pen">
+<span class="material-symbols-outlined text-[18px]">gesture</span>
+</button>
+<button class="p-1.5 rounded-full hover:bg-surface-container-low text-on-surface-variant hover:scale-110" title="Highlighter">
+<span class="material-symbols-outlined text-[18px]">ink_highlighter</span>
+</button>
+<button class="p-1.5 rounded-full hover:bg-surface-container-low text-on-surface-variant hover:scale-110" title="Eraser">
+<span class="material-symbols-outlined text-[18px]">ink_eraser</span>
+</button>
+<span class="w-px h-4 bg-surface-variant mx-1"></span>
+<button class="p-1.5 rounded-full hover:bg-surface-container-low text-on-surface-variant" title="Add Stamp / Symbol">
+<span class="material-symbols-outlined text-[18px]">approval</span>
+</button>
+<button class="p-1.5 rounded-full hover:bg-surface-container-low text-on-surface-variant" title="Grid Snapping On">
+<span class="material-symbols-outlined text-[18px] text-primary">grid_3x3</span>
+</button>
+</div>
+<!-- THE DOCUMENT SHEET (Simulated A4 Scanned Physics Worksheet with authentic paper patina) -->
+<div class="relative w-full max-w-[760px] bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden select-none transition-transform duration-150 origin-top" id="canvas-container">
+<!-- Scanned Paper Background with subtle optical noise, slight scan tilt, and academic header -->
+<div class="relative w-full aspect-[1/1.414] p-8 md:p-12 bg-white flex flex-col justify-between overflow-hidden" id="scanned-sheet" style="background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0), linear-gradient(to bottom, #ffffff, #fafbfb); background-size: 16px 16px, 100% 100%;">
+<!-- Scan Grain & Natural Vignette Overlay -->
+<div class="absolute inset-0 pointer-events-none opacity-40 bg-gradient-to-tr from-surface-variant/20 via-transparent to-surface-variant/30 mix-blend-multiply"></div>
+<!-- Worksheet Header Banner -->
+<div class="relative z-0">
+<div class="flex items-start justify-between pb-3">
+<div>
+<span class="font-label-sm text-label-sm font-mono tracking-widest text-outline uppercase">DEPARTMENT OF EXPERIMENTAL PHYSICS • PHYS-210</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight mt-0.5" style="font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif; letter-spacing: -0.025em;">Problem Set 4: Harmonic Oscillators &amp; Spring Systems</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Assigned: Week 6 • Due: Friday 17:00 • Laboratory Section B-4</p>
+</div>
+<div class="w-16 h-16 rounded-lg bg-surface-container-low p-2 flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-outline font-semibold">MAX</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">30</span>
+<span class="font-label-sm text-label-sm text-outline">PTS</span>
+</div>
+</div>
+<!-- Static Header Fillable Fields -->
+<div class="grid grid-cols-12 gap-3 py-3 text-on-surface">
+<div class="col-span-6 bg-surface-container-lowest/60 rounded px-2.5 py-1.5 relative">
+<span class="font-label-sm text-label-sm text-outline block">STUDENT NAME</span>
+<div class="h-6"></div>
+</div>
+<div class="col-span-3 bg-surface-container-lowest/60 rounded px-2.5 py-1.5 relative">
+<span class="font-label-sm text-label-sm text-outline block">STUDENT ID</span>
+<div class="h-6"></div>
+</div>
+<div class="col-span-3 bg-surface-container-lowest/60 rounded px-2.5 py-1.5 relative">
+<span class="font-label-sm text-label-sm text-outline block">SUBMISSION DATE</span>
+<div class="h-6"></div>
+</div>
+</div>
+</div>
+<!-- Problem 1: Theory & Formula Derivation -->
+<div class="relative z-0 mt-3 flex-1 flex flex-col justify-start gap-4">
+<div class="bg-surface-container-low/40 rounded-lg p-3">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">1. Restoring Force Calibration (10 Points)</span>
+<span class="font-label-sm text-label-sm font-mono text-outline">FIG. 4.1</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed" style="font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif; line-height: 1.6;">
+                A suspended mass <span class="font-mono text-primary font-semibold">m = 0.45 kg</span> displaces an elastic helical spring from rest position <span class="font-mono text-primary font-semibold">x₀ = 0.00 m</span> to extension <span class="font-mono text-primary font-semibold">x₁ = 0.12 m</span>. Determine spring constant <span class="font-mono text-primary font-semibold">k</span> and resultant Hookean vector <span class="font-mono text-primary font-semibold">F(x)</span>.
+              </p>
+</div>
+<!-- Diagram & Graph Paper Working Area -->
+<div class="relative w-full h-52 bg-white rounded-lg p-3 overflow-hidden shadow-inner" style="background-image: linear-gradient(to right, rgba(100,116,139,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(100,116,139,0.08) 1px, transparent 1px); background-size: 20px 20px;">
+<!-- Subtle blueprint diagram sketch -->
+<div class="absolute right-4 top-4 w-40 h-40 bg-surface-container-low/60 rounded-lg p-2.5 flex flex-col items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-mono">Apparatus Model</span>
+<!-- Vector Spring Schematic SVG -->
+<svg class="w-28 h-24 text-secondary" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 100 80">
+<line stroke-dasharray="2 2" x1="20" x2="80" y1="5" y2="5"></line>
+<line x1="50" x2="50" y1="5" y2="15"></line>
+<path d="M50 15 L62 20 L38 28 L62 36 L38 44 L62 52 L50 57" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect class="fill-surface-variant/50" height="14" rx="2" width="16" x="42" y="57"></rect>
+<text class="font-mono" fill="currentColor" font-size="8" stroke="none" x="46" y="67">m</text>
+<path d="M72 15 L72 57" stroke="#bc000a" stroke-dasharray="1 2"></path>
+<text class="font-mono" fill="#bc000a" font-size="7" stroke="none" x="76" y="38">Δx</text>
+</svg>
+<span class="font-label-sm text-label-sm text-outline font-mono">k = ? [N/m]</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline uppercase font-mono block">Show working steps below:</span>
+</div>
+<!-- Problem 2: Differential Equations -->
+<div class="bg-surface-container-low/40 rounded-lg p-3">
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">2. Damped Oscillation Boundary Conditions (10 Points)</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1" style="font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif; line-height: 1.6;">
+                State the generalized differential form for an underdamped oscillator with damping coefficient <span class="font-mono font-semibold">γ &lt; 2ω₀</span>. Identify phase shift <span class="font-mono font-semibold">φ</span>.
+              </p>
+<div class="h-28 mt-2 rounded-lg bg-surface-container-low/20"></div>
+</div>
+</div>
+<!-- Bottom Footer Bar of Worksheet -->
+<div class="relative z-0 pt-3 flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>DocuEd Verified Worksheet • Section #44-A</span>
+<span>Page 1 of 3</span>
+<span>Form Ref: PHYS-REV-2024</span>
+</div>
+<!-- ======================================================== -->
+<!-- DYNAMIC OVERLAID INTERACTIVE ANNOTATION TEXT BOXES      -->
+<!-- ======================================================== -->
+<!-- Box 1: Student Header Info (Elena Vance) -->
+<div class="absolute top-[82px] left-[44px] md:left-[64px] z-10 px-2 py-0.5 rounded cursor-move group hover:bg-primary/5" id="annotation-box-header" style="transform: rotate(-0.3deg);">
+<div class="flex items-center gap-6 font-['Caveat'] text-2xl md:text-3xl text-[#1E3A8A] font-bold tracking-wide select-text drop-shadow-[0_1px_1px_rgba(30,58,138,0.15)]">
+<span>Elena Vance</span>
+<span class="text-xl md:text-2xl font-['Patrick_Hand'] text-[#374151] opacity-90">ID: 2024-8891</span>
+<span class="text-xl md:text-2xl font-['Patrick_Hand'] text-[#374151] opacity-90">Oct 26, 2024</span>
+</div>
+</div>
+<!-- Box 2: PRIMARY ACTIVE DRAGGABLE WORK-TEXT BOX (Hooke's Law Solution) -->
+<div class="absolute top-[280px] left-[60px] md:left-[80px] w-[340px] md:w-[410px] z-30 cursor-move group" id="active-text-box">
+<!-- Selection / Dotted Bounding Ring with Active Blue Glow -->
+<div class="relative w-full p-2.5 rounded-lg bg-surface-container-lowest/85 backdrop-blur-[2px] shadow-lg outline-2 outline-dashed outline-primary ring-2 ring-primary/20" style="outline: rgb(234, 30, 28) dashed 2px; box-shadow: rgba(234, 30, 28, 0.25) 0px 0px 0px 2px;">
+<!-- Top Center Rotation Handle Anchor -->
+<div class="absolute -top-7 left-1/2 -translate-x-1/2 flex flex-col items-center">
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-md flex items-center justify-center text-primary cursor-grab hover:scale-110 active:scale-95 transition-transform" title="Rotate text block" style="color: rgb(234, 30, 28);">
+<span class="material-symbols-outlined text-[14px]">rotate_right</span>
+</div>
+<div class="w-0.5 h-2 bg-primary" style="background-color: rgb(234, 30, 28);"></div>
+</div>
+<!-- Corner Resize / Bounding Handles -->
+<div class="absolute -top-1.5 -left-1.5 w-3 h-3 bg-surface-container-lowest rounded-sm shadow-md cursor-nwse-resize ring-1 ring-primary" style="box-shadow: rgb(234, 30, 28) 0px 0px 0px 1.5px;"></div>
+<div class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-surface-container-lowest rounded-sm shadow-md cursor-nesw-resize ring-1 ring-primary" style="box-shadow: rgb(234, 30, 28) 0px 0px 0px 1.5px;"></div>
+<div class="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-surface-container-lowest rounded-sm shadow-md cursor-nesw-resize ring-1 ring-primary" style="box-shadow: rgb(234, 30, 28) 0px 0px 0px 1.5px;"></div>
+<div class="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-surface-container-lowest rounded-sm shadow-md cursor-nwse-resize ring-1 ring-primary" style="box-shadow: rgb(234, 30, 28) 0px 0px 0px 1.5px;"></div>
+<!-- Mid-point Edge Handles -->
+<div class="absolute top-1/2 -left-1.5 -translate-y-1/2 w-2 h-3 bg-surface-container-lowest rounded-xs shadow cursor-ew-resize"></div>
+<div class="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2 h-3 bg-surface-container-lowest rounded-xs shadow cursor-ew-resize"></div>
+<!-- Quick Mini-HUD Toolbar directly atop selection -->
+<div class="absolute -top-10 left-0 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded-md text-xs font-label-sm shadow flex items-center gap-2">
+<span class="font-mono text-white font-medium">X: 240px, Y: 410px</span>
+<span class="w-px h-3 bg-surface-container-highest/30"></span>
+<span class="font-mono text-secondary-fixed">+1.2°</span>
+<button class="hover:text-primary-fixed transition-colors" title="Duplicate Layer">
+<span class="material-symbols-outlined text-[13px]">content_copy</span>
+</button>
+<button class="hover:text-error-container transition-colors" title="Delete Layer">
+<span class="material-symbols-outlined text-[13px]">delete</span>
+</button>
+</div>
+<!-- Content itself: Authentic Handwritten Style Text -->
+<div class="font-['Caveat'] text-2xl md:text-3xl font-bold leading-relaxed text-[#1E3A8A] tracking-normal transition-all" id="canvas-text-render" style="transform: rotate(1.2deg); opacity: 0.94; word-spacing: 2px;">
+                k = 42.5 N/m, using Δx = 0.12m → F = -kx = -5.10 N
+              </div>
+</div>
+</div>
+<!-- Box 3: Secondary Handwriting Note in Margin -->
+<div class="absolute top-[480px] left-[80px] w-64 z-10 px-2 py-1 font-['Patrick_Hand'] text-xl text-[#374151] opacity-90 cursor-move group hover:bg-surface-container-low/40 rounded transition-all" style="transform: rotate(-0.8deg);">
+<span>∴ Natural angular frequency ω₀ = √(k/m) = 9.72 rad/s</span>
+</div>
+</div>
+</div>
+<!-- Quick Canvas Status Pill -->
+<div class="mt-4 flex items-center gap-4 text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span> Vector Text Layer Ready</span>
+<span>•</span>
+<span>Resolution: 300 DPI</span>
+<span>•</span>
+<span>Color Space: sRGB</span>
+</div>
+</div>
+<!-- ======================================================== -->
+<!-- RIGHT: COMPREHENSIVE EDITING SUITE PANEL (Columns 5 or 4) -->
+<!-- ======================================================== -->
+<div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-space-md">
+<!-- Studio Tabs Navigation Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-sm flex items-center justify-between">
+<div class="grid grid-cols-4 w-full gap-1 p-0.5 bg-surface-container-low rounded-lg" id="control-tabs" style="font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif; font-weight: 500;">
+<button class="tab-btn py-1.5 px-2 rounded-md font-label-md text-label-md font-semibold text-center transition-all bg-surface-container-lowest text-primary shadow-xs" data-tab="tab-text" style="color: rgb(234, 30, 28);">
+            Text
+          </button>
+<button class="tab-btn py-1.5 px-2 rounded-md font-label-md text-label-md font-semibold text-center transition-all text-on-surface-variant hover:text-on-surface" data-tab="tab-handwriting">
+            Style
+          </button>
+<button class="tab-btn py-1.5 px-2 rounded-md font-label-md text-label-md font-semibold text-center transition-all text-on-surface-variant hover:text-on-surface" data-tab="tab-layout">
+            Layout
+          </button>
+<button class="tab-btn py-1.5 px-2 rounded-md font-label-md text-label-md font-semibold text-center transition-all text-on-surface-variant hover:text-on-surface" data-tab="tab-document">
+            Doc
+          </button>
+</div>
+</div>
+<!-- Main Config Card -->
+<div class="bg-surface-container-lowest/85 backdrop-blur-xl rounded-xl shadow-sm p-space-lg flex flex-col gap-space-lg">
+<!-- ========================================== -->
+<!-- SECTION A: TEXT EDITING                    -->
+<!-- ========================================== -->
+<div class="tab-content flex flex-col gap-space-md" id="tab-text">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]" style="color: rgb(234, 30, 28);">text_fields</span>
+<span>Text &amp; Content</span>
+</h2>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-sm text-label-sm font-semibold" style="background-color: rgba(234, 30, 28, 0.1); color: rgb(234, 30, 28);">Active Selection</span>
+</div>
+<!-- Text Input Area -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md font-semibold text-on-surface" for="text-content-input">Content Textarea</label>
+<button class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-0.5" id="insert-symbol-btn" style="color: rgb(234, 30, 28);">
+<span class="material-symbols-outlined text-[14px]">functions</span> Insert Math Symbol
+              </button>
+</div>
+<textarea class="w-full p-2.5 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all resize-y" id="text-content-input" rows="3">k = 42.5 N/m, using Δx = 0.12m → F = -kx = -5.10 N</textarea>
+</div>
+<!-- Font Family Dropdown -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface" for="font-family-select">Font Family</label>
+<div class="relative">
+<select class="w-full appearance-none h-10 px-3 pr-8 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all font-semibold" id="font-family-select">
+<optgroup label="Realistic Handwriting &amp; Notes">
+<option selected="" value="'Caveat', cursive">Caveat (Casual Natural)</option>
+<option value="'Kalam', cursive">Kalam (Felt Pen Sharp)</option>
+<option value="'Patrick Hand', cursive">Patrick Hand (Neat Print)</option>
+<option value="'Shadows Into Light', cursive">Shadows Into Light (Fine Needle)</option>
+<option value="'Dancing Script', cursive">Dancing Script (Fluid Script)</option>
+</optgroup>
+<optgroup label="Clean Digital Typography">
+<option value="'Inter', sans-serif">Inter (Editorial Sans)</option>
+<option value="'Roboto', sans-serif">Roboto (Technical Clean)</option>
+<option value="'Fira Code', monospace">Fira Code (Calculations / Math)</option>
+</optgroup>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[20px]">unfold_more</span>
+</div>
+</div>
+<!-- Font Size Slider & Number input -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Font Size</label>
+<div class="flex items-center gap-1">
+<input class="w-14 h-7 text-center bg-surface-container-low rounded font-label-md text-label-md font-semibold text-on-surface outline-none focus:ring-1 focus:ring-primary" id="font-size-number" max="72" min="8" type="number" value="28">
+<span class="font-label-sm text-label-sm text-outline">px</span>
+</div>
+</div>
+<input class="w-full accent-primary cursor-pointer h-2 bg-surface-container-high rounded-lg" id="font-size-slider" max="72" min="8" type="range" value="28" style="accent-color: rgb(234, 30, 28);">
+</div>
+<!-- Color Presets + Custom Ink Picker -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Ink &amp; Pigment Palette</label>
+<div class="grid grid-cols-4 gap-2">
+<button class="color-preset-btn p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high flex flex-col items-center gap-1 transition-all active ring-2 ring-primary" data-color="#1E3A8A">
+<span class="w-5 h-5 rounded-full bg-[#1E3A8A] shadow-sm"></span>
+<span class="font-label-sm text-label-sm text-on-surface leading-tight">Ink Blue</span>
+</button>
+<button class="color-preset-btn p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high flex flex-col items-center gap-1 transition-all" data-color="#2563EB">
+<span class="w-5 h-5 rounded-full bg-[#2563EB] shadow-sm"></span>
+<span class="font-label-sm text-label-sm text-on-surface leading-tight">Ballpoint</span>
+</button>
+<button class="color-preset-btn p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high flex flex-col items-center gap-1 transition-all" data-color="#0F172A">
+<span class="w-5 h-5 rounded-full bg-[#0F172A] shadow-sm"></span>
+<span class="font-label-sm text-label-sm text-on-surface leading-tight">Deep Slate</span>
+</button>
+<button class="color-preset-btn p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high flex flex-col items-center gap-1 transition-all" data-color="#374151">
+<span class="w-5 h-5 rounded-full bg-[#374151] shadow-sm"></span>
+<span class="font-label-sm text-label-sm text-on-surface leading-tight">Graphite</span>
+</button>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant" style="background-color: rgba(234, 30, 28, 0.1); color: rgb(234, 30, 28);">Custom hex value</span>
+<div class="flex items-center gap-2">
+<input class="w-7 h-7 rounded border-none cursor-pointer bg-transparent" id="custom-color-picker" type="color" value="#1E3A8A">
+<span class="font-mono text-label-sm text-on-surface font-semibold" id="hex-label">#1E3A8A</span>
+</div>
+</div>
+</div>
+<!-- Alignment & Formatting Options -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Formatting &amp; Alignment</span>
+<div class="grid grid-cols-2 gap-2">
+<div class="flex bg-surface-container-low rounded-lg p-1 justify-between">
+<button class="p-1.5 rounded hover:bg-surface-container-lowest text-on-surface-variant hover:text-on-surface" title="Align Left">
+<span class="material-symbols-outlined text-[18px]">format_align_left</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container-lowest text-on-surface-variant hover:text-on-surface" title="Align Center">
+<span class="material-symbols-outlined text-[18px]">format_align_center</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container-lowest text-on-surface-variant hover:text-on-surface" title="Align Right">
+<span class="material-symbols-outlined text-[18px]">format_align_right</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container-lowest text-on-surface-variant hover:text-on-surface" title="Justify">
+<span class="material-symbols-outlined text-[18px]">format_align_justify</span>
+</button>
+</div>
+<div class="flex bg-surface-container-low rounded-lg p-1 justify-around">
+<button class="px-2 py-1 rounded bg-surface-container-lowest text-primary font-bold shadow-xs text-xs" id="format-bold" title="Bold">B</button>
+<button class="px-2 py-1 rounded hover:bg-surface-container-lowest text-on-surface-variant italic text-xs" id="format-italic" title="Italic">I</button>
+<button class="px-2 py-1 rounded hover:bg-surface-container-lowest text-on-surface-variant underline text-xs" id="format-underline" title="Underline">U</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================== -->
+<!-- SECTION B: HANDWRITING REALISM ENGINE      -->
+<!-- ========================================== -->
+<div class="tab-content hidden flex flex-col gap-space-md" id="tab-handwriting">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">draw</span>
+<span>Handwriting Physics</span>
+</h2>
+<span class="px-2 py-0.5 rounded bg-secondary/15 text-secondary font-label-sm text-label-sm font-semibold">Organic Engine</span>
+</div>
+<!-- Style Presets Quick Pills -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Style Persona Preset</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="preset-style-btn py-1.5 px-2 rounded-lg bg-primary/10 text-primary font-label-sm text-label-sm font-semibold text-center transition-all" data-preset="casual">
+                Casual Note
+              </button>
+<button class="preset-style-btn py-1.5 px-2 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high text-center transition-all" data-preset="ballpoint">
+                Ballpoint Pen
+              </button>
+<button class="preset-style-btn py-1.5 px-2 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high text-center transition-all" data-preset="clean">
+                Clean Script
+              </button>
+<button class="preset-style-btn py-1.5 px-2 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high text-center transition-all" data-preset="architect">
+                Architect Print
+              </button>
+<button class="preset-style-btn py-1.5 px-2 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high text-center transition-all" data-preset="fountain">
+                Fountain Pen
+              </button>
+<button class="preset-style-btn py-1.5 px-2 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high text-center transition-all" data-preset="custom">
+                Custom Slant
+              </button>
+</div>
+</div>
+<!-- Letter Spacing Slider -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Letter Spacing (Kerning)</label>
+<span class="font-label-sm text-label-sm font-mono text-outline" id="val-letter-spacing">0.0 px</span>
+</div>
+<input class="w-full accent-primary cursor-pointer h-2 bg-surface-container-high rounded-lg" id="slider-letter-spacing" max="6" min="-1" step="0.5" type="range" value="0">
+</div>
+<!-- Word Spacing Slider -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Word Spacing</label>
+<span class="font-label-sm text-label-sm font-mono text-outline" id="val-word-spacing">2.0 px</span>
+</div>
+<input class="w-full accent-primary cursor-pointer h-2 bg-surface-container-high rounded-lg" id="slider-word-spacing" max="10" min="0" step="0.5" type="range" value="2">
+</div>
+<!-- Line Leading Slider -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Line Spacing / Leading</label>
+<span class="font-label-sm text-label-sm font-mono text-outline" id="val-line-height">1.6x</span>
+</div>
+<input class="w-full accent-primary cursor-pointer h-2 bg-surface-container-high rounded-lg" id="slider-line-height" max="2.6" min="1.0" step="0.1" type="range" value="1.6">
+</div>
+<!-- Authentic Micro-Rotation Knob / Degree Slider -->
+<div class="flex flex-col gap-1.5 bg-surface-container-low p-3 rounded-lg">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">rotate_right</span>
+<label class="font-label-md text-label-md font-semibold text-on-surface">Handwriting Angle Slant</label>
+</div>
+<span class="font-label-sm text-label-sm font-mono font-bold text-primary" id="val-rotation">+1.2°</span>
+</div>
+<input class="w-full accent-primary cursor-pointer h-2 bg-surface-container-highest rounded-lg" id="slider-rotation" max="15" min="-15" step="0.1" type="range" value="1.2">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Slight +1° to +2° tilt perfectly mirrors real human right-handed notebook writing.</p>
+</div>
+<!-- Ink Opacity & Organic Jitter -->
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface">Ink Bleed Opacity</label>
+<span class="font-label-sm text-label-sm font-mono text-outline" id="val-opacity">94%</span>
+</div>
+<input class="w-full accent-primary cursor-pointer h-2 bg-surface-container-high rounded-lg" id="slider-opacity" max="100" min="40" type="range" value="94">
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface">Baseline Jitter</label>
+<span class="font-label-sm text-label-sm font-mono text-outline">Subtle</span>
+</div>
+<input class="w-full accent-primary cursor-pointer h-2 bg-surface-container-high rounded-lg" max="5" min="0" type="range" value="1">
+</div>
+</div>
+</div>
+<!-- ========================================== -->
+<!-- SECTION C: LAYOUT & POSITION COORDINATES   -->
+<!-- ========================================== -->
+<div class="tab-content hidden flex flex-col gap-space-md" id="tab-layout">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[22px]">dashboard_customize</span>
+<span>Spatial Coordinates</span>
+</h2>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">Transform</span>
+</div>
+<!-- Coordinate Matrix 2x2 Grid -->
+<div class="grid grid-cols-2 gap-3" style="font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif; font-weight: 500;">
+<div class="bg-surface-container-low rounded-lg p-2.5 flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-outline">X Position</span>
+<div class="flex items-center gap-1 font-mono font-semibold text-on-surface">
+<input class="w-16 bg-transparent text-right outline-none" id="coord-x" type="number" value="240">
+<span class="text-xs text-outline">px</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2.5 flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-outline">Y Position</span>
+<div class="flex items-center gap-1 font-mono font-semibold text-on-surface">
+<input class="w-16 bg-transparent text-right outline-none" id="coord-y" type="number" value="410">
+<span class="text-xs text-outline">px</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2.5 flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-outline">Width</span>
+<div class="flex items-center gap-1 font-mono font-semibold text-on-surface">
+<input class="w-16 bg-transparent text-right outline-none" id="coord-w" type="number" value="380">
+<span class="text-xs text-outline">px</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2.5 flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-outline">Height</span>
+<div class="flex items-center gap-1 font-mono font-semibold text-on-surface">
+<input class="w-16 bg-transparent text-right outline-none" id="coord-h" type="number" value="85">
+<span class="text-xs text-outline">px</span>
+</div>
+</div>
+</div>
+<!-- Alignment Guides & Snapping Toggles -->
+<div class="flex flex-col gap-2 pt-1">
+<label class="flex items-center justify-between p-2.5 bg-surface-container-low rounded-lg cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">align_horizontal_center</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Smart Alignment Guides</span>
+</div>
+<input checked="" class="w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox">
+</label>
+<label class="flex items-center justify-between p-2.5 bg-surface-container-low rounded-lg cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">grid_goldenratio</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Snap to Ruled Lines</span>
+</div>
+<input checked="" class="w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox">
+</label>
+</div>
+<!-- Layer Stack Ordering -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Stack Hierarchy</span>
+<div class="grid grid-cols-2 gap-2" style="font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif; font-weight: 500;">
+<button class="py-2 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">flip_to_front</span>
+<span>Bring Forward</span>
+</button>
+<button class="py-2 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">flip_to_back</span>
+<span>Send Backward</span>
+</button>
+</div>
+</div>
+<!-- Layer Management Actions -->
+<div class="grid grid-cols-2 gap-2 pt-2 border-none" style="font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif; font-weight: 500;">
+<button class="py-2.5 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold flex items-center justify-center gap-2 transition-colors" id="btn-duplicate-layer">
+<span class="material-symbols-outlined text-[18px] text-primary">control_point_duplicate</span>
+<span>Duplicate Layer</span>
+</button>
+<button class="py-2.5 px-3 rounded-lg bg-error-container/60 hover:bg-error-container text-on-error-container font-label-md text-label-md font-semibold flex items-center justify-center gap-2 transition-colors" id="btn-delete-layer">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+<span>Delete Text</span>
+</button>
+</div>
+</div>
+<!-- ========================================== -->
+<!-- SECTION D: DOCUMENT & SCAN CORRECTION     -->
+<!-- ========================================== -->
+<div class="tab-content hidden flex flex-col gap-space-md" id="tab-document">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">settings_photo_camera</span>
+<span>Document &amp; Sheet Settings</span>
+</h2>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">Page 1</span>
+</div>
+<!-- Page Format & Dimensions -->
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface">Page Size</label>
+<select class="w-full h-9 px-2.5 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface outline-none">
+<option selected="">A4 (210 × 297 mm)</option>
+<option>US Letter (8.5 × 11 in)</option>
+<option>US Legal (8.5 × 14 in)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface">Orientation</label>
+<select class="w-full h-9 px-2.5 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface outline-none">
+<option selected="">Portrait</option>
+<option>Landscape</option>
+</select>
+</div>
+</div>
+<!-- Margins -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Page Edge Margins</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-1.5 px-2 bg-primary/10 text-primary font-label-sm text-label-sm font-semibold rounded-lg">Standard (24px)</button>
+<button class="py-1.5 px-2 bg-surface-container-low text-on-surface font-label-sm text-label-sm rounded-lg hover:bg-surface-container-high">Narrow (12px)</button>
+<button class="py-1.5 px-2 bg-surface-container-low text-on-surface font-label-sm text-label-sm rounded-lg hover:bg-surface-container-high">Zero Margin</button>
+</div>
+</div>
+<!-- Background Scan Image Conditioning Filters -->
+<div class="flex flex-col gap-3 pt-2">
+<span class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">tune</span>
+<span>Scanned Background Filters</span>
+</span>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface">Paper Brightness / Exposure</span>
+<span class="font-label-sm text-label-sm font-mono text-outline">+8%</span>
+</div>
+<input class="w-full accent-primary cursor-pointer h-2 bg-surface-container-high rounded-lg" max="40" min="-20" type="range" value="8">
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface">Pencil / Ink Contrast Boost</span>
+<span class="font-label-sm text-label-sm font-mono text-outline">+15%</span>
+</div>
+<input class="w-full accent-primary cursor-pointer h-2 bg-surface-container-high rounded-lg" max="50" min="0" type="range" value="15">
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg mt-1">
+<div>
+<span class="font-label-md text-label-md font-semibold text-on-surface block">Deskew &amp; Flatten Scan</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Auto-corrects phone camera perspective</span>
+</div>
+<button class="px-3 py-1 bg-surface-container-lowest shadow-sm hover:bg-primary hover:text-on-primary transition-all text-on-surface font-label-sm text-label-sm font-semibold rounded-md">
+                Auto Apply
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Layer Overview Widget -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-2">
+<div class="flex items-center justify-between pb-1">
+<span class="font-label-md text-label-md font-bold text-on-surface">Active Page Layers</span>
+<span class="font-label-sm text-label-sm text-outline">3 Overlays</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<!-- Layer Row 1: Selected -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-primary/10 text-primary font-label-sm text-label-sm font-semibold" style="background-color: rgba(234, 30, 28, 0.1); color: rgb(234, 30, 28);">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[16px]">text_fields</span>
+<span class="truncate">Solution: k = 42.5 N/m...</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 hover:opacity-75"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+<button class="p-1 hover:opacity-75"><span class="material-symbols-outlined text-[16px]">lock_open</span></button>
+</div>
+</div>
+<!-- Layer Row 2 -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[16px] text-outline">gesture</span>
+<span class="truncate">Header: Elena Vance #8891</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<button class="p-1 hover:text-on-surface"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+<button class="p-1 hover:text-on-surface"><span class="material-symbols-outlined text-[16px]">lock</span></button>
+</div>
+</div>
+<!-- Layer Row 3: Scanned Worksheet Background -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span class="truncate">Physics_Lab4_BaseScan.jpg</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="text-[10px] font-mono uppercase bg-surface-container-high px-1.5 py-0.5 rounded">Locked Base</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Professional Academic Disclaimer Footer Strip -->
+<footer class="w-full mt-space-xl pt-space-md pb-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant border-none">
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<p class="font-body-sm text-body-sm leading-relaxed">
+        Designed for legitimate assignment annotation, worksheets, problem sets, and personalized study notes.
+      </p>
+</div>
+<div class="flex items-center gap-4 text-outline font-label-sm text-label-sm">
+<span class="hover:text-primary transition-colors cursor-pointer">Keyboard Shortcuts (Ctrl+/)</span>
+<span>•</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Export Protocol</span>
+<span>•</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Security &amp; Cloud Backup</span>
+</div>
+</footer>
+</div>
+<script>
+  // Tab Switching Mechanism
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach(b => {
+        b.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-xs');
+        b.classList.add('text-on-surface-variant');
+      });
+      tabContents.forEach(c => c.classList.add('hidden'));
+
+      btn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-xs');
+      btn.classList.remove('text-on-surface-variant');
+
+      const targetId = btn.getAttribute('data-tab');
+      const targetContent = document.getElementById(targetId);
+      if (targetContent) targetContent.classList.remove('hidden');
+    });
+  });
+
+  // Dynamic Live Canvas Text Bindings
+  const textInput = document.getElementById('text-content-input');
+  const canvasRender = document.getElementById('canvas-text-render');
+  const fontSelect = document.getElementById('font-family-select');
+  const fontSizeSlider = document.getElementById('font-size-slider');
+  const fontSizeNumber = document.getElementById('font-size-number');
+  const sliderRotation = document.getElementById('slider-rotation');
+  const valRotation = document.getElementById('val-rotation');
+  const sliderOpacity = document.getElementById('slider-opacity');
+  const valOpacity = document.getElementById('val-opacity');
+  const sliderWordSpacing = document.getElementById('slider-word-spacing');
+  const valWordSpacing = document.getElementById('val-word-spacing');
+  const sliderLetterSpacing = document.getElementById('slider-letter-spacing');
+  const valLetterSpacing = document.getElementById('val-letter-spacing');
+  const sliderLineHeight = document.getElementById('slider-line-height');
+  const valLineHeight = document.getElementById('val-line-height');
+  const customColorPicker = document.getElementById('custom-color-picker');
+  const hexLabel = document.getElementById('hex-label');
+  const colorPresetBtns = document.querySelectorAll('.color-preset-btn');
+  const presetStyleBtns = document.querySelectorAll('.preset-style-btn');
+
+  // Text Content Updates
+  if (textInput && canvasRender) {
+    textInput.addEventListener('input', (e) => {
+      canvasRender.innerHTML = e.target.value.replace(/\n/g, '<br/>');
+    });
+  }
+
+  // Font Family Updates
+  if (fontSelect && canvasRender) {
+    fontSelect.addEventListener('change', (e) => {
+      canvasRender.style.fontFamily = e.target.value;
+    });
+  }
+
+  // Font Size Sync (Slider <-> Number Input)
+  function setFontSize(val) {
+    if (canvasRender) canvasRender.style.fontSize = val + 'px';
+    if (fontSizeSlider) fontSizeSlider.value = val;
+    if (fontSizeNumber) fontSizeNumber.value = val;
+  }
+  if (fontSizeSlider) fontSizeSlider.addEventListener('input', (e) => setFontSize(e.target.value));
+  if (fontSizeNumber) fontSizeNumber.addEventListener('input', (e) => setFontSize(e.target.value));
+
+  // Handwriting Rotation Angle Slant
+  if (sliderRotation && canvasRender && valRotation) {
+    sliderRotation.addEventListener('input', (e) => {
+      const deg = e.target.value;
+      canvasRender.style.transform = `rotate(${deg}deg)`;
+      valRotation.innerHTML = (deg > 0 ? '+' : '') + deg + '&deg;';
+    });
+  }
+
+  // Opacity Updates
+  if (sliderOpacity && canvasRender && valOpacity) {
+    sliderOpacity.addEventListener('input', (e) => {
+      const op = e.target.value;
+      canvasRender.style.opacity = op / 100;
+      valOpacity.innerText = op + '%';
+    });
+  }
+
+  // Word Spacing
+  if (sliderWordSpacing && canvasRender && valWordSpacing) {
+    sliderWordSpacing.addEventListener('input', (e) => {
+      const ws = e.target.value;
+      canvasRender.style.wordSpacing = ws + 'px';
+      valWordSpacing.innerText = ws + ' px';
+    });
+  }
+
+  // Letter Spacing (Kerning)
+  if (sliderLetterSpacing && canvasRender && valLetterSpacing) {
+    sliderLetterSpacing.addEventListener('input', (e) => {
+      const ls = e.target.value;
+      canvasRender.style.letterSpacing = ls + 'px';
+      valLetterSpacing.innerText = ls + ' px';
+    });
+  }
+
+  // Line Height
+  if (sliderLineHeight && canvasRender && valLineHeight) {
+    sliderLineHeight.addEventListener('input', (e) => {
+      const lh = e.target.value;
+      canvasRender.style.lineHeight = lh;
+      valLineHeight.innerText = lh + 'x';
+    });
+  }
+
+  // Color Swatches
+  function applyColor(hex) {
+    if (canvasRender) canvasRender.style.color = hex;
+    if (customColorPicker) customColorPicker.value = hex;
+    if (hexLabel) hexLabel.innerText = hex.toUpperCase();
+  }
+
+  colorPresetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      colorPresetBtns.forEach(b => b.classList.remove('ring-2', 'ring-primary'));
+      btn.classList.add('ring-2', 'ring-primary');
+      const color = btn.getAttribute('data-color');
+      applyColor(color);
+    });
+  });
+
+  if (customColorPicker) {
+    customColorPicker.addEventListener('input', (e) => {
+      applyColor(e.target.value);
+    });
+  }
+
+  // Style Presets Handling
+  presetStyleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      presetStyleBtns.forEach(b => {
+        b.classList.remove('bg-primary/10', 'text-primary');
+        b.classList.add('bg-surface-container-low', 'text-on-surface');
+      });
+      btn.classList.add('bg-primary/10', 'text-primary');
+      btn.classList.remove('bg-surface-container-low', 'text-on-surface');
+
+      const preset = btn.getAttribute('data-preset');
+      if (preset === 'casual') {
+        if (fontSelect) fontSelect.value = "'Caveat', cursive";
+        if (canvasRender) canvasRender.style.fontFamily = "'Caveat', cursive";
+        setFontSize(28);
+        if (sliderRotation) { sliderRotation.value = 1.2; sliderRotation.dispatchEvent(new Event('input')); }
+        if (sliderWordSpacing) { sliderWordSpacing.value = 2; sliderWordSpacing.dispatchEvent(new Event('input')); }
+      } else if (preset === 'ballpoint') {
+        if (fontSelect) fontSelect.value = "'Patrick Hand', cursive";
+        if (canvasRender) canvasRender.style.fontFamily = "'Patrick Hand', cursive";
+        setFontSize(24);
+        applyColor('#2563EB');
+        if (sliderRotation) { sliderRotation.value = 0.5; sliderRotation.dispatchEvent(new Event('input')); }
+      } else if (preset === 'architect') {
+        if (fontSelect) fontSelect.value = "'Kalam', cursive";
+        if (canvasRender) canvasRender.style.fontFamily = "'Kalam', cursive";
+        setFontSize(22);
+        applyColor('#374151');
+        if (sliderRotation) { sliderRotation.value = 0.0; sliderRotation.dispatchEvent(new Event('input')); }
+      } else if (preset === 'fountain') {
+        if (fontSelect) fontSelect.value = "'Dancing Script', cursive";
+        if (canvasRender) canvasRender.style.fontFamily = "'Dancing Script', cursive";
+        setFontSize(30);
+        applyColor('#0F172A');
+        if (sliderRotation) { sliderRotation.value = -0.5; sliderRotation.dispatchEvent(new Event('input')); }
+      } else if (preset === 'clean') {
+        if (fontSelect) fontSelect.value = "'Patrick Hand', cursive";
+        if (canvasRender) canvasRender.style.fontFamily = "'Patrick Hand', cursive";
+        setFontSize(26);
+        applyColor('#1E3A8A');
+        if (sliderRotation) { sliderRotation.value = 0.8; sliderRotation.dispatchEvent(new Event('input')); }
+      }
+    });
+  });
+
+  // Zoom Controls on the Main Canvas Container
+  let currentZoom = 100;
+  const canvasContainer = document.getElementById('canvas-container');
+  const zoomLabel = document.getElementById('zoom-label');
+  const zoomInBtn = document.getElementById('zoom-in');
+  const zoomOutBtn = document.getElementById('zoom-out');
+  const zoomFitBtn = document.getElementById('zoom-fit');
+
+  function updateZoom(newZoom) {
+    currentZoom = Math.min(Math.max(newZoom, 50), 200);
+    if (canvasContainer) {
+      canvasContainer.style.transform = `scale(${currentZoom / 100})`;
+    }
+    if (zoomLabel) {
+      zoomLabel.innerText = currentZoom + '%';
+    }
+  }
+
+  if (zoomInBtn) zoomInBtn.addEventListener('click', () => updateZoom(currentZoom + 10));
+  if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => updateZoom(currentZoom - 10));
+  if (zoomFitBtn) zoomFitBtn.addEventListener('click', () => updateZoom(100));
+
+  // Quick Action Buttons
+  const quickAddText = document.getElementById('quick-add-text');
+  if (quickAddText) {
+    quickAddText.addEventListener('click', () => {
+      document.querySelector('[data-tab="tab-text"]').click();
+      if (textInput) textInput.focus();
+    });
+  }
+
+  const quickAddHandwriting = document.getElementById('quick-add-handwriting');
+  if (quickAddHandwriting) {
+    quickAddHandwriting.addEventListener('click', () => {
+      document.querySelector('[data-tab="tab-handwriting"]').click();
+    });
+  }
+
+  // Insert Math Symbol Helper
+  const insertSymbolBtn = document.getElementById('insert-symbol-btn');
+  if (insertSymbolBtn && textInput && canvasRender) {
+    insertSymbolBtn.addEventListener('click', () => {
+      const symbol = ' Δx² ≈ λ√ ';
+      textInput.value += symbol;
+      canvasRender.innerHTML = textInput.value.replace(/\n/g, '<br/>');
+    });
+  }
+</script></main></div>
+
+
+
+</body></html>

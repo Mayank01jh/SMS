@@ -1,0 +1,309 @@
+/* Document Studio Styles — Modern Canvas Architecture */
+
+.doc-studio {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 56px);
+  background: #f7f9fb;
+  color: #191c1e;
+  user-select: none;
+}
+
+/* Studio Header & Action Dock */
+.doc-studio__header {
+  background: #ffffff;
+  border-bottom: 1px solid #e0e3e5;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 56px;
+  z-index: 40;
+}
+
+.doc-studio__top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.doc-studio__project-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doc-studio__title-input {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  border: 1px solid transparent;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: transparent;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.doc-studio__title-input:hover,
+.doc-studio__title-input:focus {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.doc-studio__save-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.doc-studio__save-badge.saved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.doc-studio__save-badge.saving {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* Toolbar Controls */
+.doc-studio__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.doc-studio__tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.doc-studio__tool-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.doc-studio__tool-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.doc-studio__tool-btn.active {
+  background: #ea1e1c;
+  color: #ffffff;
+  border-color: #ea1e1c;
+}
+
+.doc-studio__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.doc-studio__icon-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.doc-studio__icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.doc-studio__icon-btn.active {
+  background: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+
+/* Main Split View: Viewport vs Properties Inspector */
+.doc-studio__main {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  padding: 20px;
+  flex: 1;
+  max-width: 1700px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1080px) {
+  .doc-studio__main {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left Canvas Stage Viewport */
+.doc-studio__viewport-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #eef2f6;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 24px 16px;
+  position: relative;
+  overflow: auto;
+  min-height: 720px;
+}
+
+.doc-studio__canvas-wrapper {
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  position: relative;
+  transition: transform 0.1s ease;
+}
+
+/* Floating Sticky Canvas Tools */
+.doc-studio__floating-tools {
+  position: sticky;
+  top: 12px;
+  margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 20;
+  border: 1px solid #e2e8f0;
+}
+
+/* Right Control Suite */
+.doc-studio__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.doc-studio__panel-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.doc-studio__tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.doc-studio__tab-btn {
+  padding: 8px 4px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.doc-studio__tab-btn.active {
+  background: #ffffff;
+  color: #ea1e1c;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Handwriting notice banner */
+.doc-studio__notice {
+  background: #fffbeb;
+  border: 1px solid #fef3c7;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 11px;
+  color: #92400e;
+  line-height: 1.4;
+}
+
+/* Font preview pills */
+.doc-studio__font-preview {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 18px;
+  color: #1e293b;
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* Color Presets */
+.doc-studio__color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.doc-studio__color-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+  transition: all 0.15s ease;
+}
+
+.doc-studio__color-btn:hover {
+  background: #f1f5f9;
+}
+
+.doc-studio__color-btn.active {
+  border-color: #ea1e1c;
+  background: #ffffff;
+}
+
+.doc-studio__color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}

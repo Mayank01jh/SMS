@@ -1,0 +1,562 @@
+{
+  "courses": [
+    {
+      "id": "course_cs302",
+      "course_code": "CS-302",
+      "title": "Advanced Distributed Algorithms & Systems",
+      "instructor_name": "Dr. Marcus Vance",
+      "instructor_email": "m.vance@university.edu",
+      "credits": 4,
+      "progress": 68,
+      "semester": "Fall 2026",
+      "department": "Computer Science",
+      "description": "Focuses on consensus protocols (Raft, Paxos), distributed storage engines, MapReduce processing pipelines, and Byzantine fault tolerance."
+    },
+    {
+      "id": "course_phys210",
+      "course_code": "PHYS-210",
+      "title": "Experimental Classical & Quantum Mechanics",
+      "instructor_name": "Prof. Helen Becker",
+      "instructor_email": "h.becker@university.edu",
+      "credits": 4,
+      "progress": 54,
+      "semester": "Fall 2026",
+      "department": "Physics",
+      "description": "Laboratory investigations into simple harmonic oscillators, damping ratios, optical interferometry, and wave packet superposition."
+    },
+    {
+      "id": "course_math240",
+      "course_code": "MATH-240",
+      "title": "Multivariable Calculus & Differential Geometry",
+      "instructor_name": "Dr. Arthur Pendelton",
+      "instructor_email": "a.pendelton@university.edu",
+      "credits": 3,
+      "progress": 82,
+      "semester": "Fall 2026",
+      "department": "Mathematics",
+      "description": "Vector fields, Green’s and Stokes’ Theorems, manifold surface curvatures, and Lagrangian multipliers in constraint optimization."
+    },
+    {
+      "id": "course_chem110",
+      "course_code": "CHEM-110",
+      "title": "Synthetic Organic Chemistry & Spectroscopy",
+      "instructor_name": "Dr. Sarah Lin",
+      "instructor_email": "s.lin@university.edu",
+      "credits": 4,
+      "progress": 40,
+      "semester": "Fall 2026",
+      "department": "Chemistry",
+      "description": "Reaction mechanisms, nucleophilic acyl substitution, mass spectrometry interpretation, and NMR spectral analysis."
+    },
+    {
+      "id": "course_bio201",
+      "course_code": "BIO-201",
+      "title": "Genomics & Molecular Cell Biology",
+      "instructor_name": "Prof. Raymond Ward",
+      "instructor_email": "r.ward@university.edu",
+      "credits": 3,
+      "progress": 75,
+      "semester": "Fall 2026",
+      "department": "Biological Sciences",
+      "description": "CRISPR-Cas9 gene editing mechanisms, epigenetic methylation profiles, eukaryotic transcription cascades, and proteomics."
+    },
+    {
+      "id": "course_stat310",
+      "course_code": "STAT-310",
+      "title": "Applied Bayesian Inference & Machine Learning",
+      "instructor_name": "Dr. Ananya Roy",
+      "instructor_email": "a.roy@university.edu",
+      "credits": 3,
+      "progress": 90,
+      "semester": "Fall 2026",
+      "department": "Statistics",
+      "description": "Markov Chain Monte Carlo (MCMC) simulations, hierarchical Bayesian priors, Gaussian processes, and probabilistic neural networks."
+    }
+  ],
+  "assignment_statuses": [
+    {
+      "id": "not_started",
+      "label": "Not Started",
+      "color": "#777777",
+      "description": "Assignment assigned but no drafts created yet."
+    },
+    {
+      "id": "pending",
+      "label": "Submission Pending",
+      "color": "#ea1e1c",
+      "description": "Work started or deadline approaching; requires submission."
+    },
+    {
+      "id": "submitted",
+      "label": "Submitted",
+      "color": "#0076cc",
+      "description": "Submitted by student and awaiting instructor review."
+    },
+    {
+      "id": "evaluated",
+      "label": "Evaluated",
+      "color": "#008378",
+      "description": "Graded with instructor feedback."
+    },
+    {
+      "id": "overdue",
+      "label": "Overdue",
+      "color": "#ba1a1a",
+      "description": "Past deadline without valid submission."
+    }
+  ],
+  "assignments": [
+    {
+      "id": "assign_f7570004",
+      "course_id": "course_phys210",
+      "title": "Lab Report 4: Coupled Oscillators",
+      "topic": "Normal Modes & Matrix Diagonalization",
+      "description": "",
+      "total_marks": 100,
+      "status_id": "evaluated",
+      "created_by_role": "instructor",
+      "created_by_name": "Dr. Marcus Vance",
+      "instructions": "Submit annotated matrix derivations.",
+      "created_at": "2026-11-21T16:53:33.541Z",
+      "updated_at": "2026-11-21T16:53:33.547Z",
+      "deadline": {
+        "id": "dl_d04055b3",
+        "due_date": "2026-11-26T16:53:33.541Z",
+        "grace_period_ends": "2026-11-30T16:53:33.541Z",
+        "late_submission_allowed": true,
+        "penalty_percentage_per_day": 5
+      },
+      "attachments": [
+        {
+          "id": "att_coupled",
+          "filename": "Coupled_Oscillators_Sheet.png",
+          "file_type": "image/png",
+          "file_size": 210000,
+          "file_url": "/assets/sample-worksheet.png",
+          "is_starter_template": true
+        }
+      ]
+    },
+    {
+      "id": "assign_1",
+      "course_id": "course_phys210",
+      "title": "Lab Report 2: Harmonic Oscillator Damping Ratios",
+      "topic": "Simple Harmonic Motion & Underdamped Spring Systems",
+      "description": "Complete the laboratory worksheet analyzing oscillatory displacement, phase shifts, and calculation of spring constant k and natural frequency omega_0.",
+      "total_marks": 100,
+      "status_id": "pending",
+      "created_by_role": "instructor",
+      "created_by_name": "Prof. Helen Becker",
+      "instructions": "Fill out questions 1 through 4 directly on the provided experimental worksheet. Annotate calculations and sign your completed report.",
+      "deadline": {
+        "id": "dl_1",
+        "due_date": "2026-11-23T16:53:33.534Z",
+        "grace_period_ends": "2026-11-25T16:53:33.535Z",
+        "late_submission_allowed": true,
+        "penalty_percentage_per_day": 5
+      },
+      "attachments": [
+        {
+          "id": "att_1",
+          "filename": "PHYS210_Harmonic_Worksheet.png",
+          "file_type": "image/png",
+          "file_size": 450200,
+          "file_url": "/assets/sample-worksheet.png",
+          "is_starter_template": true
+        }
+      ]
+    },
+    {
+      "id": "assign_2",
+      "course_id": "course_cs302",
+      "title": "Assignment #4: Distributed Graph Algorithms & MapReduce",
+      "topic": "Graph Partitioning, PageRank & MapReduce Simulators",
+      "description": "Implement distributed PageRank on large graphs. Provide time-complexity proofs and trace edge-cut matrix partitions.",
+      "total_marks": 100,
+      "status_id": "pending",
+      "created_by_role": "instructor",
+      "created_by_name": "Dr. Marcus Vance",
+      "instructions": "Submit your write-up including formal convergence proofs and benchmark charts.",
+      "deadline": {
+        "id": "dl_2",
+        "due_date": "2026-11-22T16:53:33.535Z",
+        "grace_period_ends": "2026-11-23T16:53:33.535Z",
+        "late_submission_allowed": true,
+        "penalty_percentage_per_day": 10
+      },
+      "attachments": [
+        {
+          "id": "att_2",
+          "filename": "CS302_Assignment_Brief.pdf",
+          "file_type": "application/pdf",
+          "file_size": 320000,
+          "file_url": "/assets/sample-brief.pdf",
+          "is_starter_template": false
+        }
+      ]
+    },
+    {
+      "id": "assign_3",
+      "course_id": "course_stat310",
+      "title": "Lab Report 3: Neural Net Optimization & Loss Surfaces",
+      "topic": "AdamW vs SGD on Fashion-MNIST with Bayesian Priors",
+      "description": "Comparative empirical evaluation of gradient descent optimizers on convex vs non-convex loss topologies.",
+      "total_marks": 100,
+      "status_id": "evaluated",
+      "created_by_role": "instructor",
+      "created_by_name": "Dr. Ananya Roy",
+      "instructions": "Include hyperparameter grid tables and learning curve comparisons.",
+      "deadline": {
+        "id": "dl_3",
+        "due_date": "2026-11-14T16:53:33.535Z",
+        "grace_period_ends": "2026-11-16T16:53:33.535Z",
+        "late_submission_allowed": false,
+        "penalty_percentage_per_day": 0
+      },
+      "attachments": []
+    },
+    {
+      "id": "assign_4",
+      "course_id": "course_math240",
+      "title": "Problem Set 5: Stokes Theorem & Flux Integrals",
+      "topic": "Surface Integrals over Compact Manifolds",
+      "description": "Compute boundary curve line integrals and compare them with curl vector flux across hemispherical caps.",
+      "total_marks": 50,
+      "status_id": "submitted",
+      "created_by_role": "instructor",
+      "created_by_name": "Dr. Arthur Pendelton",
+      "instructions": "Show detailed algebraic integration steps for every question.",
+      "deadline": {
+        "id": "dl_4",
+        "due_date": "2026-11-20T16:53:33.535Z",
+        "grace_period_ends": "2026-11-22T16:53:33.535Z",
+        "late_submission_allowed": true,
+        "penalty_percentage_per_day": 5
+      },
+      "attachments": []
+    },
+    {
+      "id": "assign_5",
+      "course_id": "course_chem110",
+      "title": "Spectroscopy Analysis: Unknown Ester Characterization",
+      "topic": "1H-NMR, 13C-NMR & IR Interpretation",
+      "description": "Deduce chemical structures from infrared absorption bands and proton coupling multiplet peaks.",
+      "total_marks": 100,
+      "status_id": "overdue",
+      "created_by_role": "instructor",
+      "created_by_name": "Dr. Sarah Lin",
+      "instructions": "Annotate IR spectrum graphs and indicate chemical shift ppm ranges.",
+      "deadline": {
+        "id": "dl_5",
+        "due_date": "2026-11-18T16:53:33.535Z",
+        "grace_period_ends": "2026-11-20T16:53:33.535Z",
+        "late_submission_allowed": true,
+        "penalty_percentage_per_day": 10
+      },
+      "attachments": []
+    },
+    {
+      "id": "assign_6",
+      "course_id": "course_bio201",
+      "title": "Reading Reflection: CRISPR-Cas9 Cleavage Specificity",
+      "topic": "Off-Target Cleavage & Guide RNA Mismatch Rates",
+      "description": "Critical review of recent peer-reviewed findings on base-editing precision and Cas12a alternatives.",
+      "total_marks": 50,
+      "status_id": "not_started",
+      "created_by_role": "instructor",
+      "created_by_name": "Prof. Raymond Ward",
+      "instructions": "Write a 2-page critical appraisal with at least 5 scholarly citations.",
+      "deadline": {
+        "id": "dl_6",
+        "due_date": "2026-11-27T16:53:33.535Z",
+        "grace_period_ends": "2026-11-29T16:53:33.535Z",
+        "late_submission_allowed": true,
+        "penalty_percentage_per_day": 5
+      },
+      "attachments": []
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub_3",
+      "assignment_id": "assign_3",
+      "student_id": "student_elena",
+      "student_name": "Elena Rostova",
+      "submitted_at": "2026-11-13T16:53:33.535Z",
+      "submission_notes": "Uploaded report with full loss curve plots and code repository link.",
+      "file_name": "Elena_Rostova_NeuralNet_Report.pdf",
+      "file_url": "/uploads/sample_report.pdf",
+      "file_type": "application/pdf",
+      "file_size": 1048576,
+      "version": 1,
+      "status": "evaluated"
+    },
+    {
+      "id": "sub_4",
+      "assignment_id": "assign_4",
+      "student_id": "student_elena",
+      "student_name": "Elena Rostova",
+      "submitted_at": "2026-11-19T16:53:33.535Z",
+      "submission_notes": "Handwritten mathematical derivations completed and scanned.",
+      "file_name": "Stokes_Theorem_Derivations.pdf",
+      "file_url": "/uploads/stokes_sample.pdf",
+      "file_type": "application/pdf",
+      "file_size": 840000,
+      "version": 1,
+      "status": "submitted"
+    },
+    {
+      "id": "sub_71a10a90",
+      "assignment_id": "assign_f7570004",
+      "student_id": "student_elena",
+      "student_name": "Elena Rostova",
+      "submitted_at": "2026-11-21T16:53:33.546Z",
+      "submission_notes": "Annotated worksheet with spring constant and frequency derivations completed in Document Studio.",
+      "document_project_id": "proj_test_1795280013542",
+      "file_name": "PHYS210_Coupled_Annotated.pdf",
+      "file_url": "/uploads/proj_test_1795280013542.pdf",
+      "file_type": "application/pdf",
+      "file_size": 780000,
+      "version": 1,
+      "status": "evaluated",
+      "created_at": "2026-11-21T16:53:33.546Z"
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": "fb_3",
+      "submission_id": "sub_3",
+      "assignment_id": "assign_3",
+      "evaluated_by": "Dr. Ananya Roy",
+      "evaluated_by_role": "instructor",
+      "score": 96,
+      "total_marks": 100,
+      "letter_grade": "A+",
+      "general_feedback": "Outstanding experimental rigor! Your comparison of AdamW weight decay decoupling vs standard L2 regularization on saddle points was exceptionally well reasoned. Excellent formatting and clarity.",
+      "rubric_scores": {
+        "theoretical_grounding": 20,
+        "experimental_design": 20,
+        "data_visualization": 19,
+        "discussion_rigor": 19,
+        "presentation": 18
+      },
+      "evaluated_at": "2026-11-16T16:53:33.535Z"
+    },
+    {
+      "id": "fb_02334521",
+      "submission_id": "sub_71a10a90",
+      "assignment_id": "assign_f7570004",
+      "evaluated_by": "Dr. Marcus Vance",
+      "evaluated_by_role": "instructor",
+      "score": 98.5,
+      "total_marks": 100,
+      "letter_grade": "A+",
+      "general_feedback": "Exemplary matrix diagonalization and clear handwriting annotations on the worksheet.",
+      "rubric_scores": {
+        "derivation": 48.5,
+        "calculation": 50
+      },
+      "evaluated_at": "2026-11-21T16:53:33.547Z",
+      "updated_at": "2026-11-21T16:53:33.547Z"
+    }
+  ],
+  "document_projects": [
+    {
+      "id": "proj_test_1795280013542",
+      "title": "PHYS-210 Harmonic Worksheet - Verified Draft",
+      "owner_id": "student_elena",
+      "description": "",
+      "assignment_id": "assign_f7570004",
+      "current_version": 1,
+      "page_count": 2,
+      "export_settings": {
+        "pageSize": "A4",
+        "orientation": "portrait",
+        "margins": "normal",
+        "dpi": 300
+      },
+      "is_template": false,
+      "created_at": "2026-11-21T16:53:33.543Z",
+      "updated_at": "2026-11-21T16:53:33.543Z",
+      "pages": [
+        {
+          "id": "page_test_1",
+          "page_number": 1,
+          "width": 794,
+          "height": 1123,
+          "background_type": "worksheet",
+          "background_asset_url": "/assets/sample-worksheet.png",
+          "background_locked": true,
+          "text_layers": [
+            {
+              "id": "layer_k",
+              "content": "k = 42.5 N/m, Δx = 0.12m → F = -kx = -5.10 N",
+              "font_family": "'Caveat', cursive",
+              "font_size": 26,
+              "color": "#1E3A8A",
+              "letter_spacing": 0.5,
+              "word_spacing": 2,
+              "line_height": 1.4,
+              "alignment": "left",
+              "opacity": 0.95,
+              "rotation": 1.2,
+              "x_pos": 180,
+              "y_pos": 240,
+              "width": 480,
+              "height": 50,
+              "is_handwriting_style": true
+            }
+          ]
+        },
+        {
+          "id": "page_test_2",
+          "page_number": 2,
+          "width": 794,
+          "height": 1123,
+          "background_type": "blank",
+          "background_asset_url": "",
+          "background_locked": true,
+          "text_layers": [
+            {
+              "id": "layer_omega",
+              "content": "Page 2: ∴ ω₀ = √(k/m) = 9.72 rad/s",
+              "font_family": "'Patrick Hand', cursive",
+              "font_size": 22,
+              "color": "#374151",
+              "letter_spacing": 0,
+              "word_spacing": 2,
+              "line_height": 1.4,
+              "alignment": "left",
+              "opacity": 0.9,
+              "rotation": -0.8,
+              "x_pos": 200,
+              "y_pos": 300,
+              "width": 400,
+              "height": 45,
+              "is_handwriting_style": true
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "id": "ver_200c0b6f",
+          "project_id": "proj_test_1795280013542",
+          "version_number": 1,
+          "comment": "Project created",
+          "created_at": "2026-11-21T16:53:33.543Z"
+        }
+      ],
+      "exports": [
+        {
+          "id": "exp_3d735411",
+          "project_id": "proj_test_1795280013542",
+          "export_format": "pdf",
+          "file_url": "PHYS210_Harmonic_Worksheet_Document.pdf",
+          "file_size": 0,
+          "page_count": 2,
+          "export_settings": {
+            "pageSize": "A4",
+            "orientation": "portrait",
+            "resolution": 300
+          },
+          "created_at": "2026-11-21T16:53:33.544Z"
+        },
+        {
+          "id": "exp_b11eac44",
+          "project_id": "proj_test_1795280013542",
+          "export_format": "png",
+          "file_url": "PHYS210_Harmonic_Worksheet_Page_1.png",
+          "file_size": 0,
+          "page_count": 1,
+          "export_settings": {
+            "resolution": 300
+          },
+          "created_at": "2026-11-21T16:53:33.544Z"
+        }
+      ]
+    },
+    {
+      "id": "proj_phys210_lab2",
+      "title": "PHYS-210 Harmonic Worksheet - Draft 1",
+      "owner_id": "student_elena",
+      "description": "Annotated physics worksheet with calculated spring constant and angular frequencies.",
+      "assignment_id": "assign_1",
+      "current_version": 1,
+      "page_count": 1,
+      "export_settings": {
+        "pageSize": "A4",
+        "orientation": "portrait",
+        "margins": "normal",
+        "dpi": 300
+      },
+      "is_template": false,
+      "created_at": "2026-11-21T12:53:33.535Z",
+      "updated_at": "2026-11-21T16:23:33.535Z",
+      "pages": [
+        {
+          "id": "page_1_phys",
+          "project_id": "proj_phys210_lab2",
+          "page_number": 1,
+          "width": 794,
+          "height": 1123,
+          "background_type": "worksheet",
+          "background_asset_url": "",
+          "background_locked": true,
+          "text_layers": [
+            {
+              "id": "layer_1",
+              "page_id": "page_1_phys",
+              "content": "k = 42.5 N/m, using Δx = 0.12m → F = -kx = -5.10 N",
+              "font_family": "'Caveat', cursive",
+              "font_size": 26,
+              "color": "#1E3A8A",
+              "letter_spacing": 0,
+              "word_spacing": 2,
+              "line_height": 1.4,
+              "alignment": "left",
+              "opacity": 0.95,
+              "rotation": 1.2,
+              "x_pos": 180,
+              "y_pos": 240,
+              "width": 480,
+              "height": 50,
+              "z_index": 1,
+              "is_handwriting_style": true
+            },
+            {
+              "id": "layer_2",
+              "page_id": "page_1_phys",
+              "content": "∴ Natural angular frequency ω₀ = √(k/m) = 9.72 rad/s",
+              "font_family": "'Patrick Hand', cursive",
+              "font_size": 22,
+              "color": "#374151",
+              "letter_spacing": 0.5,
+              "word_spacing": 2,
+              "line_height": 1.4,
+              "alignment": "left",
+              "opacity": 0.9,
+              "rotation": -0.8,
+              "x_pos": 180,
+              "y_pos": 340,
+              "width": 460,
+              "height": 48,
+              "z_index": 2,
+              "is_handwriting_style": true
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "id": "ver_1",
+          "project_id": "proj_phys210_lab2",
+          "version_number": 1,
+          "comment": "Initial calculations draft",
+          "created_at": "2026-11-21T12:53:33.535Z"
+        }
+      ],
+      "exports": []
+    }
+  ]
+}

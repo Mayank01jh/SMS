@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-background": "#191c1e",
+          "surface-container-lowest": "#ffffff",
+          "on-surface-variant": "#3d4947",
+          "inverse-surface": "#2d3133",
+          "on-surface": "#191c1e",
+          "error": "#ba1a1a",
+          "tertiary-fixed-dim": "#c1c7cf",
+          "surface-container": "#eceef0",
+          "on-error": "#ffffff",
+          "secondary": "#565e74",
+          "surface-variant": "#e0e3e5",
+          "on-tertiary-container": "#fcfcff",
+          "secondary-fixed": "#dae2fd",
+          "on-primary-fixed-variant": "#005049",
+          "on-secondary-container": "#5c647a",
+          "surface-dim": "#d8dadc",
+          "primary-container": "#008378",
+          "primary": "#00685f",
+          "tertiary": "#565d63",
+          "on-primary": "#ffffff",
+          "on-tertiary-fixed": "#161c22",
+          "primary-fixed-dim": "#6bd8cb",
+          "surface-container-high": "#e6e8ea",
+          "inverse-on-surface": "#eff1f3",
+          "primary-fixed": "#89f5e7",
+          "surface-container-low": "#f2f4f6",
+          "surface-tint": "#006a61",
+          "on-primary-fixed": "#00201d",
+          "on-error-container": "#93000a",
+          "on-tertiary": "#ffffff",
+          "on-primary-container": "#f4fffc",
+          "on-tertiary-fixed-variant": "#41474e",
+          "surface-bright": "#f7f9fb",
+          "error-container": "#ffdad6",
+          "secondary-fixed-dim": "#bec6e0",
+          "on-secondary": "#ffffff",
+          "tertiary-container": "#6f757c",
+          "outline-variant": "#bcc9c6",
+          "background": "#f7f9fb",
+          "on-secondary-fixed": "#131b2e",
+          "surface-container-highest": "#e0e3e5",
+          "secondary-container": "#dae2fd",
+          "outline": "#6d7a77",
+          "on-secondary-fixed-variant": "#3f465c",
+          "surface": "#f7f9fb",
+          "tertiary-fixed": "#dde3eb",
+          "inverse-primary": "#6bd8cb"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "margin-mobile": "1rem",
+          "gutter-mobile": "1rem",
+          "space-xs": "0.25rem",
+          "space-md": "1rem",
+          "gutter": "1.5rem",
+          "space-lg": "1.5rem",
+          "space-xl": "2.5rem",
+          "margin": "2rem"
+        },
+        "fontFamily": {
+          "headline-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-xl-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "label-lg": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "headline-lg-mobile": [
+            "22px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl-mobile": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "500"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased" style="font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif;"><header class="fixed top-0 left-0 right-0 h-16 backdrop-blur-lg bg-white/85 border-b border-white/60 shadow-lg shadow-red-950/5 z-50 flex items-center justify-between px-margin"><div class="flex items-center gap-space-md w-64"><img alt="DocuEd Studio Logo" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCwBB6TUuZwVqsl10L2B7i4_9-4R2vAWjh7xclkPhQekNhU2y_WNuBb1MmjJPFH3lqJ00LE38z3r5Af_nRXEY1foAPcw4H3oUWhpmqP4QgdjQ2zU91o9TM8uqdKsnWv8pI0kPxxOPn6vmC5NXuR0XlvQGvJK5zVIaakA6pZXYv2USKEmPIuyGMy8CXtt4FdqYDZ9PDCDesKdsIO0X_9WraMd3bmr1JtVIdrb0133Di-"><span class="font-headline-md text-headline-md tracking-tight text-primary font-bold">DocuEd Studio</span></div><div class="flex-1 max-w-xl mx-space-xl"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-space-md text-outline select-none text-[20px]">search</span><input class="w-full h-10 pl-11 pr-space-md bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface placeholder-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search documents, courses, annotations..." type="text"></div></div><div class="flex items-center gap-space-md"><button aria-label="Notifications" class="relative p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span></button><button aria-label="Academic Calendar" class="p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"><span class="material-symbols-outlined text-[22px]">event_upcoming</span></button><div class="flex items-center gap-space-sm pl-space-sm"><img alt="Elena Rostova Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20 shadow-[0_1px_3px_rgba(15,23,42,0.08)]" src="https://lh3.googleusercontent.com/aida/ALJJyrAz2coE1fXSB8cVmHo_WSDZci1FpW2R7u_AQzuk8Mb5FJkTEs2oGADGq24NERWhUoO1dFt2P3mdHupCZAiZTTZs13uJcCM9C-ORfXjmYIdrpZtOg-iKcSxWnJUvYW50WB38ElR0JRAhuakF_UwKYS71_eiPqb5MyCq-LZJlURTmtlF3ZBeNLShGGqqb7vCrFlkft3pDGsuFpoLdVfnHvHi4CumBSzVOqOvSlH2MkP0"><div class="hidden md:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface leading-tight">Elena Rostova</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Student Fellow</span></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.02)] z-40 flex flex-col justify-between py-space-lg px-space-md"><div class="flex flex-col gap-space-xs"><div class="px-space-md py-space-xs mb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Workspace</span></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label-lg text-label-lg">Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="courses" href="#"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="font-label-lg text-label-lg">Courses</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="assignments" href="#"><span class="material-symbols-outlined text-[20px]">assignment</span><span class="font-label-lg text-label-lg">Assignments</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="document-studio" href="#"><span class="material-symbols-outlined text-[20px]">edit_document</span><span class="font-label-lg text-label-lg">Document Studio</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-2.5 transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm" data-path="submissions-tracker" href="#" style="background-color: rgb(234, 30, 28); color: rgb(255, 255, 255);"><span class="material-symbols-outlined text-[20px]">task_alt</span><span class="font-label-lg text-label-lg">Submissions &amp; Tracker</span></a></nav></div><div class="flex flex-col gap-space-xs"><div class="px-space-md py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Preferences</span></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-label-lg text-label-lg">Settings</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="help-support" href="#"><span class="material-symbols-outlined text-[20px]">help</span><span class="font-label-lg text-label-lg">Help &amp; Support</span></a></nav><div class="mt-space-md pt-space-md bg-surface-container-low rounded-xl p-space-md flex items-center justify-between"><div class="flex flex-col"><span class="font-label-sm text-label-sm font-semibold text-on-surface">Cloud Sync</span><span class="font-body-sm text-body-sm text-on-surface-variant">All edits saved</span></div><span class="material-symbols-outlined text-primary text-[20px]">cloud_done</span></div></div></aside><div class="pl-64"><main class="w-full min-h-screen pt-16 px-margin pb-margin bg-background"><div class="flex flex-col w-full">
+<!-- Subtle ambient decorative glow behind tracker header -->
+<div class="relative w-full mb-space-xl">
+<div class="absolute -top-10 right-10 w-96 h-96 rounded-full bg-primary-fixed-dim/20 blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute -top-12 left-1/3 w-72 h-72 rounded-full bg-secondary-fixed/30 blur-2xl pointer-events-none -z-10"></div>
+<!-- Action Bar & Page Identity -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md pt-space-xs pb-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold px-2 py-0.5 rounded bg-primary-fixed/40">Portfolio Ledger</span>
+<span class="text-outline text-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Academic Cycle Fall 2024</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl tracking-tight text-on-background font-bold">Submissions &amp; Evaluation Tracker</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Real-time verification log for annotated coursework, rubric score breakdowns, and pedagogical feedback across enrolled cohorts.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-all" id="exportLedgerBtn">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Summary (CSV)</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-sm hover:shadow-md transition-all" onclick="document.getElementById('fastUploadSection').scrollIntoView({behavior: 'smooth'})" style="background-color: rgb(234, 30, 28); color: rgb(255, 255, 255);">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>New Submission</span>
+</button>
+</div>
+</div>
+<!-- Filter Tabs Rail -->
+<div class="mt-space-lg flex items-center gap-space-xs overflow-x-auto pb-1">
+<button class="tab-filter-btn flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md font-semibold transition-all bg-primary text-on-primary shadow-sm" data-tab="all" style="background-color: rgb(234, 30, 28); color: rgb(255, 255, 255);">
+<span class="material-symbols-outlined text-[18px]">rule_folder</span>
+<span>All Submissions</span>
+<span class="ml-1 px-1.5 py-0.5 rounded-full text-label-sm font-semibold bg-primary-container text-on-primary-container" style="background-color: rgba(255, 255, 255, 0.25); color: rgb(255, 255, 255);">18</span>
+</button>
+<button class="tab-filter-btn flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-tab="under_review">
+<span class="material-symbols-outlined text-[18px]">pending_actions</span>
+<span>Under Review</span>
+<span class="ml-1 px-1.5 py-0.5 rounded-full text-label-sm font-semibold bg-surface-container-highest text-on-surface-variant">3</span>
+</button>
+<button class="tab-filter-btn flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-tab="graded">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Graded &amp; Feedback</span>
+<span class="ml-1 px-1.5 py-0.5 rounded-full text-label-sm font-semibold bg-surface-container-highest text-on-surface-variant">12</span>
+</button>
+<button class="tab-filter-btn flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-tab="revision">
+<span class="material-symbols-outlined text-[18px]">update</span>
+<span>Revision Requested</span>
+<span class="ml-1 px-1.5 py-0.5 rounded-full text-label-sm font-semibold bg-error-container text-on-error-container">1</span>
+</button>
+</div>
+</div>
+<!-- Primary Featured Card: Active Submission Detail -->
+<section class="w-full mb-space-xl">
+<div class="relative bg-surface-container-lowest rounded-xl shadow-md overflow-hidden">
+<!-- Top banner ribbon accent -->
+<div class="h-2 w-full bg-gradient-to-r from-primary via-primary-container to-secondary-fixed" style="background: linear-gradient(to right, rgb(234, 30, 28), rgb(188, 0, 10), rgb(255, 218, 213));"></div>
+<div class="p-space-lg lg:p-space-xl flex flex-col gap-space-lg">
+<!-- Header row of card -->
+<div class="flex flex-col lg:flex-row lg:items-start justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-semibold tracking-wide uppercase shadow-xs" style="background-color: rgb(255, 222, 222); color: rgb(147, 0, 6);"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: #ea1e1c;"></span><span class="relative inline-flex rounded-full h-2 w-2" style="background-color: #ea1e1c;"></span></span>Evaluated &amp; Released</span>
+<span class="font-body-sm text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+                Submitted: Oct 21, 2024 at 11:45 PM (On-time)
+              </span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-background tracking-tight mt-1">
+              Assignment #3: Data Structures Performance Benchmark
+            </h2>
+<div class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant">
+<span class="font-semibold text-primary">CS-302</span>
+<span class="text-outline">•</span>
+<span>Advanced Algorithms &amp; Complex Systems</span>
+</div>
+</div>
+<!-- Total Score Pill Badge -->
+<div class="flex items-center gap-space-md self-start backdrop-blur-lg bg-white/85 border border-white/60 shadow-lg shadow-red-950/5 px-space-lg py-space-md rounded-2xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"><div class="flex flex-col text-right"><span class="font-label-sm text-label-sm uppercase tracking-widest text-outline font-semibold">Verified Score</span><div class="flex items-baseline gap-1"><span class="font-headline-xl text-headline-xl font-bold text-primary font-mono tracking-tight" style="color: #ea1e1c;">94</span><span class="font-headline-md text-headline-md text-outline font-semibold font-mono">/ 100</span></div><span class="font-label-md text-label-md font-semibold text-primary" style="color: #ea1e1c;">Grade: A (Honor Roll)</span></div><div class="relative w-14 h-14 flex items-center justify-center"><svg class="w-14 h-14 -rotate-90" viewBox="0 0 48 48"><circle class="stroke-surface-container-highest" cx="24" cy="24" fill="none" r="20" stroke-width="4"></circle><circle cx="24" cy="24" fill="none" r="20" stroke-dasharray="125.6" stroke-dashoffset="7.5" stroke-linecap="round" stroke-width="4" stroke="#ea1e1c"></circle></svg><span class="absolute font-headline-md text-headline-md font-bold font-mono" style="color: #ea1e1c;">A</span></div></div>
+</div>
+<!-- Tri-panel Grid Inside Details Card -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Col 1: Rubric Breakdown (5 cols) -->
+<div class="lg:col-span-5 backdrop-blur-lg bg-white/85 border border-white/60 shadow-lg shadow-red-950/5 rounded-2xl p-space-lg flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"><div><div class="flex items-center justify-between mb-space-md"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]" style="color: #ea1e1c;">grading</span><h3 class="font-label-lg text-label-lg font-bold text-on-surface">Evaluated Rubric Breakdown</h3></div><span class="font-label-sm text-label-sm font-semibold text-on-surface-variant">Weighted Scale</span></div><div class="flex flex-col gap-space-md"><div class="flex flex-col gap-1"><div class="flex justify-between items-center text-label-md font-label-md"><span class="font-semibold text-on-surface">Problem Analysis</span><span class="text-primary font-bold font-mono tracking-tight" style="color: #ea1e1c;">25 / 25</span></div><div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full rounded-full" style="width: 100%; background-color: #ea1e1c;"></div></div><span class="font-body-sm text-body-sm text-outline">Rigorous identification of worst-case invariants.</span></div><div class="flex flex-col gap-1"><div class="flex justify-between items-center text-label-md font-label-md"><span class="font-semibold text-on-surface">Implementation &amp; Code Quality</span><span class="text-primary font-bold font-mono tracking-tight" style="color: #ea1e1c;">28 / 30</span></div><div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full rounded-full" style="width: 93.3%; background-color: #ea1e1c;"></div></div><span class="font-body-sm text-body-sm text-outline">Minor memory leak noted during concurrent stress phase.</span></div><div class="flex flex-col gap-1"><div class="flex justify-between items-center text-label-md font-label-md"><span class="font-semibold text-on-surface">Documentation &amp; Annotation</span><span class="text-primary font-bold font-mono tracking-tight" style="color: #ea1e1c;">20 / 20</span></div><div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full rounded-full" style="width: 100%; background-color: #ea1e1c;"></div></div><span class="font-body-sm text-body-sm text-outline">Exemplary Studio markup; visual memory pointers clear.</span></div><div class="flex flex-col gap-1"><div class="flex justify-between items-center text-label-md font-label-md"><span class="font-semibold text-on-surface">Test Cases &amp; Edge Scenarios</span><span class="text-primary font-bold font-mono tracking-tight" style="color: #ea1e1c;">21 / 25</span></div><div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full rounded-full" style="width: 84%; background-color: #ea1e1c;"></div></div><span class="font-body-sm text-body-sm text-outline">Missing boundary checks on nil tree balance cases.</span></div></div></div><div class="mt-space-lg pt-space-sm flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant"><span>Rubric Version: CS302-v4.2</span><span class="flex items-center gap-1 font-semibold" style="color: #ea1e1c;"><span class="material-symbols-outlined text-[16px]">verified_user</span> Standardized</span></div></div>
+<!-- Col 2: Faculty Feedback & Instructor Stamps (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">rate_review</span>
+<h3 class="font-label-lg text-label-lg font-bold text-on-surface">Faculty Feedback</h3>
+</div>
+<!-- Instructors bio row -->
+<div class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-lowest shadow-sm">
+<img class="w-10 h-10 rounded-full object-cover shadow-sm" data-alt="Portrait photo of a university computer science professor in an academic library setting, soft daylight, scholarly and professional" src="https://lh3.googleusercontent.com/aida/ALJJyrB-HKLfXYbastC-uLPHFNJF9n9HT7ZwQt4XLPcnXWME_ymIAJXJ99HEOzCbbtXckZpH4l4jQ-ezXD84pbMGT4ZT5-EzDxsf8NhXNrXsLj90v-OI2GGTednEf6zez9OmYQAvjI7410dJaIRhKn30MhzJI4sq5SlMmuVjhWYDeXkd4A1WoPcFk1v9HiMjKKpGC9eJhOaDPpg4LohsW-A5PEEokLQI66DqRCWSV7QNnvk7">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Prof. Alan Turing</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lead Evaluator • TA Sarah Jenkins</span>
+</div>
+</div>
+<!-- Feedback text card -->
+<div class="p-space-md bg-surface-container-lowest rounded-lg shadow-sm flex flex-col gap-2 relative">
+<span class="material-symbols-outlined absolute top-2 right-2 text-surface-container-high text-3xl select-none -z-0">format_quote</span>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed relative z-10">
+                  “Excellent breakdown of asymptotic complexity in Problem 2. Clear handwritten annotation of the memory diagrams made review seamless. Keep up this level of empirical rigor for the midterm project.”
+                </p>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-outline pt-1">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>Evaluated 18 hours ago • Verified Gradebook</span>
+</div>
+</div>
+<!-- Feedback Audio snippet / quick memo -->
+<div class="flex items-center justify-between p-space-sm px-space-md bg-secondary-fixed/50 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[20px]">mic</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-secondary-fixed">Instructor Voice Memo (0:48)</span>
+</div>
+<button class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:opacity-90 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Markup Status tags -->
+<div class="mt-space-md pt-space-sm flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full text-label-sm font-semibold bg-surface-container-highest text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">draw</span> 8 Annotations
+              </span>
+<span class="px-2.5 py-1 rounded-full text-label-sm font-semibold bg-surface-container-highest text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">forum</span> 3 Margin Threads
+              </span>
+</div>
+</div>
+<!-- Col 3: Evaluated PDF Sheet Preview & Markup Stamps (3 cols) -->
+<div class="lg:col-span-3 backdrop-blur-lg bg-white/85 border border-white/60 shadow-lg shadow-red-950/5 rounded-2xl p-space-md flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"><div class="flex flex-col gap-2"><div class="flex items-center justify-between mb-1"><span class="font-label-md text-label-md font-bold text-on-surface">Marked Manuscript</span><span class="font-label-sm text-label-sm font-semibold" style="color: #ea1e1c;">Page 1 of 14</span></div><div class="relative w-full aspect-[3/4] bg-surface-container-lowest rounded-lg shadow-sm p-4 overflow-hidden flex flex-col justify-between select-none"><div class="flex flex-col gap-2 opacity-60"><div class="w-3/4 h-2 bg-surface-variant rounded"></div><div class="w-full h-1.5 bg-surface-variant rounded"></div><div class="w-5/6 h-1.5 bg-surface-variant rounded"></div><div class="w-4/5 h-1.5 bg-surface-variant rounded"></div><div class="w-2/3 h-1.5 bg-surface-variant rounded"></div><div class="w-full h-16 bg-surface-container rounded my-2 flex items-center justify-center"><span class="text-body-sm font-body-sm text-outline font-mono">[Figure 2.1 - RB-Tree Topology]</span></div><div class="w-full h-1.5 bg-surface-variant rounded"></div><div class="w-11/12 h-1.5 bg-surface-variant rounded"></div></div><div class="absolute top-6 right-4 rotate-12 bg-red-50 border border-primary px-3 py-1.5 rounded flex flex-col items-center shadow-sm" style="border-color: #ea1e1c; color: #ea1e1c;"><span class="font-label-sm text-label-sm tracking-widest font-bold">VERIFIED</span><span class="font-headline-md text-headline-md font-bold leading-none">94%</span></div><div class="absolute bottom-12 left-4 -rotate-6 bg-secondary/10 px-3 py-1 rounded border border-secondary text-secondary flex items-center gap-1 shadow-sm"><span class="material-symbols-outlined text-[16px]">check_circle</span><span class="font-label-sm text-label-sm tracking-wider font-bold uppercase">Checked • TA-SJ</span></div><div class="absolute top-28 left-8 right-6 p-2 rounded backdrop-blur border text-label-sm font-label-sm shadow-sm" style="background-color: #ffdede; color: #410001; border-color: #ffb4aa;"><span class="font-semibold" style="color: #ea1e1c;">Prof. Turing:</span> Asymptotic bounds proven correctly.</div><div class="flex items-center justify-between text-body-sm font-body-sm text-outline pt-2"><span>CS302_HW3_ElenaR.pdf</span><span>4.2 MB</span></div></div></div><div class="flex flex-col gap-2 mt-space-md"><a class="w-full py-2.5 px-space-md rounded-lg text-on-primary font-label-md text-label-md font-semibold text-center shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex items-center justify-center gap-2 cursor-pointer" data-path="document-studio" href="#" style="background-color: #ea1e1c; color: #ffffff;"><span class="material-symbols-outlined text-[18px]">edit_document</span><span>Open in Document Studio</span></a><button class="w-full py-2 px-space-md rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm flex items-center justify-center gap-2 cursor-pointer"><span class="material-symbols-outlined text-[18px]">download</span><span>Download Annotated PDF</span></button></div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Two Column Layout: Recent Submissions History Table (Left 8 cols) & Fast Submission Dropzone (Right 4 cols) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Submissions History Table Section (8 Columns) -->
+<section class="lg:col-span-8 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">dataset</span>
+<h2 class="font-headline-md text-headline-md font-bold text-on-background">Course Submissions Ledger</h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-outline">Showing 5 of 18 records</span>
+<div class="flex items-center gap-1 bg-surface-container rounded-lg p-0.5">
+<button class="p-1 rounded bg-surface-container-lowest text-on-surface shadow-xs">
+<span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Modern Data Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider"><th class="py-3 px-space-md font-medium">Assignment &amp; Course</th><th class="py-3 px-space-md font-medium">Date Submitted</th><th class="py-3 px-space-md font-medium">Attachment</th><th class="py-3 px-space-md font-medium">Status</th><th class="py-3 px-space-md font-medium">Score</th><th class="py-3 px-space-md font-medium text-right">Actions</th></tr>
+</thead>
+<tbody class="divide-y-0 text-body-md font-body-md"><tr class="hover:bg-surface-container-low/70 transition-colors"><td class="py-3.5 px-space-md"><div class="flex flex-col"><span class="font-label-lg text-label-lg font-bold text-on-surface hover:text-primary cursor-pointer">Assignment #3: Data Structures Benchmark</span><span class="text-body-sm text-primary font-medium">CS-302 • Advanced Algorithms</span></div></td><td class="py-3.5 px-space-md whitespace-nowrap text-on-surface-variant font-body-sm"><div>Oct 21, 2024</div><span class="text-label-sm text-primary font-semibold font-mono">11:45 PM</span></td><td class="py-3.5 px-space-md"><span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm"><span class="material-symbols-outlined text-primary text-[16px]">picture_as_pdf</span><span class="truncate max-w-[100px]">CS302_HW3.pdf</span></span></td><td class="py-3.5 px-space-md"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold shadow-xs" style="background-color: rgb(255, 222, 222); color: rgb(147, 0, 6);"><span class="material-symbols-outlined text-[14px]" style="color: #ea1e1c;">check</span> Evaluated</span></td><td class="py-3.5 px-space-md"><span class="font-label-lg text-label-lg font-bold text-primary font-mono tracking-tight">94/100</span></td><td class="py-3.5 px-space-md text-right whitespace-nowrap"><div class="flex items-center justify-end gap-1"><button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-all" title="View Evaluation"><span class="material-symbols-outlined text-[20px]">visibility</span></button><a class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-all" data-path="document-studio" href="#" title="Re-open in Studio"><span class="material-symbols-outlined text-[20px]">edit_document</span></a><button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all" title="Download Submission"><span class="material-symbols-outlined text-[20px]">download</span></button></div></td></tr><tr class="bg-surface-container-lowest hover:bg-surface-container-low/70 transition-colors"><td class="py-3.5 px-space-md"><div class="flex flex-col"><span class="font-label-lg text-label-lg font-bold text-on-surface hover:text-primary cursor-pointer">Module 4: Parallel Computing Thread Models</span><span class="text-body-sm text-secondary font-medium">CS-410 • Distributed Systems</span></div></td><td class="py-3.5 px-space-md whitespace-nowrap text-on-surface-variant font-body-sm"><div>Oct 26, 2024</div><span class="text-label-sm text-outline font-mono">08:12 PM</span></td><td class="py-3.5 px-space-md"><span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm"><span class="material-symbols-outlined text-secondary text-[16px]">code</span><span class="truncate max-w-[100px]">ThreadSync.tar</span></span></td><td class="py-3.5 px-space-md"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-secondary-fixed text-on-secondary-fixed"><span class="material-symbols-outlined text-[14px]">hourglass_top</span> In Review</span></td><td class="py-3.5 px-space-md"><span class="font-label-md text-label-md text-outline italic font-medium">Pending</span></td><td class="py-3.5 px-space-md text-right whitespace-nowrap"><div class="flex items-center justify-end gap-1"><button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-all" title="View Tracking Timeline"><span class="material-symbols-outlined text-[20px]">timeline</span></button><a class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-all" data-path="document-studio" href="#" title="Re-open in Studio"><span class="material-symbols-outlined text-[20px]">edit_document</span></a><button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all" title="Download Submission"><span class="material-symbols-outlined text-[20px]">download</span></button></div></td></tr><tr class="bg-surface-container-lowest hover:bg-surface-container-low/70 transition-colors"><td class="py-3.5 px-space-md"><div class="flex flex-col"><span class="font-label-lg text-label-lg font-bold text-on-surface hover:text-primary cursor-pointer">Term Thesis: Microservice Resiliency Audit</span><span class="text-body-sm text-tertiary font-medium">RES-501 • Graduate Seminar</span></div></td><td class="py-3.5 px-space-md whitespace-nowrap text-on-surface-variant font-body-sm"><div>Oct 24, 2024</div><span class="text-label-sm text-error font-medium">Resubmit req.</span></td><td class="py-3.5 px-space-md"><span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm"><span class="material-symbols-outlined text-primary text-[16px]">description</span><span class="truncate max-w-[100px]">Draft_V2.pdf</span></span></td><td class="py-3.5 px-space-md"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-error-container text-on-error-container"><span class="material-symbols-outlined text-[14px]">warning</span> Revision Req.</span></td><td class="py-3.5 px-space-md"><span class="font-label-md text-label-md text-error font-semibold font-medium">Incomplete</span></td><td class="py-3.5 px-space-md text-right whitespace-nowrap"><div class="flex items-center justify-end gap-1"><button class="p-1.5 rounded-lg bg-error-container text-on-error-container hover:opacity-90 transition-all" title="View Evaluator Note"><span class="material-symbols-outlined text-[20px]">announcement</span></button><a class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-all" data-path="document-studio" href="#" title="Re-open in Studio"><span class="material-symbols-outlined text-[20px]">edit_document</span></a></div></td></tr><tr class="bg-surface-container-lowest hover:bg-surface-container-low/70 transition-colors"><td class="py-3.5 px-space-md"><div class="flex flex-col"><span class="font-label-lg text-label-lg font-bold text-on-surface hover:text-primary cursor-pointer">Lab 2: B-Tree Indexing Engine</span><span class="text-body-sm text-primary font-medium">CS-302 • Advanced Algorithms</span></div></td><td class="py-3.5 px-space-md whitespace-nowrap text-on-surface-variant font-body-sm"><div>Oct 12, 2024</div><span class="text-label-sm text-outline font-mono">05:20 PM</span></td><td class="py-3.5 px-space-md"><span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm"><span class="material-symbols-outlined text-primary text-[16px]">picture_as_pdf</span><span class="truncate max-w-[100px]">BTreeEngine.pdf</span></span></td><td class="py-3.5 px-space-md"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold shadow-xs" style="background-color: rgb(255, 222, 222); color: rgb(147, 0, 6);"><span class="material-symbols-outlined text-[14px]" style="color: #ea1e1c;">check</span> Evaluated</span></td><td class="py-3.5 px-space-md"><span class="font-label-lg text-label-lg font-bold text-primary font-mono tracking-tight">98/100</span></td><td class="py-3.5 px-space-md text-right whitespace-nowrap"><div class="flex items-center justify-end gap-1"><button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-all" title="View Evaluation"><span class="material-symbols-outlined text-[20px]">visibility</span></button><a class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-all" data-path="document-studio" href="#" title="Re-open in Studio"><span class="material-symbols-outlined text-[20px]">edit_document</span></a></div></td></tr><tr class="bg-surface-container-lowest hover:bg-surface-container-low/70 transition-colors"><td class="py-3.5 px-space-md"><div class="flex flex-col"><span class="font-label-lg text-label-lg font-bold text-on-surface hover:text-primary cursor-pointer">Reflection Paper: Ethical ML Alignment</span><span class="text-body-sm text-on-surface-variant font-medium">PHIL-208 • Ethics in Tech</span></div></td><td class="py-3.5 px-space-md whitespace-nowrap text-on-surface-variant font-body-sm"><div>Oct 28, 2024</div><span class="text-label-sm text-outline font-medium">Just now</span></td><td class="py-3.5 px-space-md"><span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm"><span class="material-symbols-outlined text-secondary text-[16px]">picture_as_pdf</span><span class="truncate max-w-[100px]">EthicsPaper.pdf</span></span></td><td class="py-3.5 px-space-md"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container-highest text-on-surface-variant"><span class="material-symbols-outlined text-[14px]">hourglass_empty</span> Queued</span></td><td class="py-3.5 px-space-md"><span class="font-label-md text-label-md text-outline font-mono font-medium">-- / --</span></td><td class="py-3.5 px-space-md text-right whitespace-nowrap"><div class="flex items-center justify-end gap-1"><a class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-all" data-path="document-studio" href="#" title="Edit in Studio"><span class="material-symbols-outlined text-[20px]">edit_document</span></a><button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-error transition-all" title="Withdraw or Swap"><span class="material-symbols-outlined text-[20px]">delete_sweep</span></button></div></td></tr></tbody>
+</table>
+</div>
+<!-- Table Pagination Footer -->
+<div class="p-space-md bg-surface-container-low flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Page 1 of 4 • Historical archive retained for 3 academic terms</span>
+<div class="flex items-center gap-1">
+<button class="px-3 py-1 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-xs hover:bg-surface-container-high transition-all">Previous</button>
+<button class="px-3 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-xs">1</button>
+<button class="px-3 py-1 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-all">2</button>
+<button class="px-3 py-1 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-all">3</button>
+<button class="px-3 py-1 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-xs hover:bg-surface-container-high transition-all">Next</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Fast New Submission Box (Right 4 Columns) -->
+<section class="lg:col-span-4 flex flex-col gap-space-md" id="fastUploadSection">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">cloud_upload</span>
+<h2 class="font-headline-md text-headline-md font-bold text-on-background">Fast New Submission</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col gap-space-md">
+<!-- Target Selection Form -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider">Select Assignment Target</label>
+<div class="relative">
+<select class="w-full h-10 px-3 pr-8 rounded-lg bg-surface-container-low font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 appearance-none transition-all" id="assignmentTargetSelect">
+<option value="cs410_m5">CS-410 • Assignment #5: Distributed Consensus (Due Tomorrow)</option>
+<option value="cs302_hw4">CS-302 • Homework #4: Dynamic Programming &amp; Graph Flow</option>
+<option value="phil208_rev">PHIL-208 • Ethics Audit Final Synthesis Paper</option>
+<option value="adhoc">Custom / Independent Research Project</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-outline pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Studio Link Quick Sync Option -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">sync</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Link from Document Studio</span>
+<span class="font-body-sm text-body-sm text-outline">Import active canvas project</span>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded text-label-sm font-semibold shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md cursor-pointer" id="importStudioBtn" style="background-color: #ffdede; color: #930006;">
+            Browse Studio
+          </button>
+</div>
+<!-- Interactive Drag & Drop Area -->
+<div class="group relative rounded-xl p-space-lg flex flex-col items-center justify-center text-center cursor-pointer transition-all bg-surface-container-low/70 hover:bg-surface-container-high/60" id="dropZone">
+<input accept=".pdf,.docx,.zip,.md" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" id="fileInput" type="file">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed mb-space-sm group-hover:scale-105 transition-transform shadow-xs">
+<span class="material-symbols-outlined text-[26px]">upload_file</span>
+</div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface mb-0.5">
+            Drop exported PDF or archive here
+          </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mb-space-sm">
+            Supports PDF, DOCX, ZIP packages up to 50MB. Auto-validates rubric compliance.
+          </p>
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest text-outline font-label-sm text-label-sm shadow-xs">
+            or click to browse local files
+          </span>
+</div>
+<!-- Attached File Feedback Badge (Interactive mockup) -->
+<div class="hidden flex items-center justify-between p-space-sm px-space-md rounded-lg bg-primary-fixed/50 text-on-primary-fixed" id="selectedFilePill">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="material-symbols-outlined text-[20px] text-primary">task</span>
+<span class="font-label-md text-label-md font-semibold truncate" id="selectedFileName">Assignment5_ElenaR_final.pdf</span>
+</div>
+<button class="text-outline hover:text-error" id="removeFileBtn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Pre-submission Verification Checklist -->
+<div class="flex flex-col gap-space-xs pt-1">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-outline">Pre-Flight Verification Checklist</span>
+<label class="flex items-start gap-2.5 cursor-pointer py-1">
+<input checked="" class="mt-0.5 w-4 h-4 rounded text-primary focus:ring-primary accent-primary cursor-pointer" id="check1" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface leading-snug">
+              Studio annotations flattened into readable vector text.
+            </span>
+</label>
+<label class="flex items-start gap-2.5 cursor-pointer py-1">
+<input checked="" class="mt-0.5 w-4 h-4 rounded text-primary focus:ring-primary accent-primary cursor-pointer" id="check2" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface leading-snug">
+              Academic honor pledge and citation appendix included.
+            </span>
+</label>
+<label class="flex items-start gap-2.5 cursor-pointer py-1">
+<input class="mt-0.5 w-4 h-4 rounded text-primary focus:ring-primary accent-primary cursor-pointer" id="check3" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface leading-snug">
+              Self-evaluated against rubric criteria (minimum 80% confidence).
+            </span>
+</label>
+</div>
+<!-- Submit CTA Button -->
+<button class="w-full mt-space-sm py-3 rounded-lg text-on-primary font-label-lg text-label-lg font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer" id="submitAssignmentBtn" style="background-color: rgb(234, 30, 28); color: rgb(255, 255, 255);">
+<span class="material-symbols-outlined text-[20px]">send</span>
+<span>Submit for Evaluation</span>
+</button>
+<p class="font-body-sm text-body-sm text-outline text-center">
+          Submission creates an immutable audit hash on the academic server.
+        </p>
+</div>
+<!-- Quick Peer Benchmark Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-xs flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[26px]">insights</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Cohort Quartile: Top 5%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Average grade across 18 submissions: 92.4%</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+  // Simple client-side micro-interactions for the Tracker screen
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Tab switching visualization
+    const tabButtons = document.querySelectorAll('.tab-filter-btn');
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => {
+          b.className = 'tab-filter-btn flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all';
+        });
+        btn.className = 'tab-filter-btn flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md font-semibold transition-all bg-primary text-on-primary shadow-sm';
+      });
+    });
+
+    // 2. Mock file drop handler
+    const fileInput = document.getElementById('fileInput');
+    const selectedFilePill = document.getElementById('selectedFilePill');
+    const selectedFileName = document.getElementById('selectedFileName');
+    const removeFileBtn = document.getElementById('removeFileBtn');
+    const dropZone = document.getElementById('dropZone');
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        selectedFileName.textContent = e.target.files[0].name;
+        selectedFilePill.classList.remove('hidden');
+      }
+    });
+
+    removeFileBtn.addEventListener('click', () => {
+      fileInput.value = '';
+      selectedFilePill.classList.add('hidden');
+    });
+
+    // Studio Link direct import simulation
+    const importStudioBtn = document.getElementById('importStudioBtn');
+    importStudioBtn.addEventListener('click', () => {
+      selectedFileName.textContent = 'CS410_Consensus_StudioProject_v2.pdf (From Studio)';
+      selectedFilePill.classList.remove('hidden');
+    });
+
+    // Submit confirmation
+    const submitBtn = document.getElementById('submitAssignmentBtn');
+    submitBtn.addEventListener('click', () => {
+      const check3 = document.getElementById('check3');
+      if (!check3.checked) {
+        check3.checked = true;
+      }
+      submitBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">refresh</span><span>Submitting &amp; Verifying...</span>';
+      setTimeout(() => {
+        submitBtn.className = 'w-full mt-space-sm py-3 rounded-lg bg-surface-container-highest text-on-surface font-label-lg text-label-lg font-bold shadow-xs flex items-center justify-center gap-2 cursor-default';
+        submitBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] text-primary">done_all</span><span>Successfully Submitted!</span>';
+      }, 1000);
+    });
+  });
+</script></main></div>
+
+
+
+</body></html>

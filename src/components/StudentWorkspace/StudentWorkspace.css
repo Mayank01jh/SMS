@@ -1,0 +1,158 @@
+/* Student Workspace & Course Management Styles */
+
+.sw-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.sw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sw-badge-not_started {
+  background: #f0f1f1;
+  color: #555555;
+}
+
+.sw-badge-pending {
+  background: rgba(234, 30, 28, 0.12);
+  color: #ea1e1c;
+}
+
+.sw-badge-submitted {
+  background: rgba(0, 118, 204, 0.12);
+  color: #0076cc;
+}
+
+.sw-badge-evaluated {
+  background: rgba(0, 131, 120, 0.15);
+  color: #006a61;
+}
+
+.sw-badge-overdue {
+  background: #ffdad6;
+  color: #ba1a1a;
+}
+
+.sw-stat-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+
+.sw-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.sw-stat-card.active {
+  border-color: #ea1e1c;
+  background: #fffafa;
+}
+
+.sw-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.sw-table th {
+  background: #f8fafc;
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sw-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+.sw-table tr:hover td {
+  background: #fbfcfe;
+}
+
+.sw-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.sw-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  padding: 24px;
+  position: relative;
+}
+
+.sw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.sw-btn-primary {
+  background: #ea1e1c;
+  color: #ffffff;
+}
+
+.sw-btn-primary:hover {
+  background: #c0000b;
+}
+
+.sw-btn-secondary {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-color: #e2e8f0;
+}
+
+.sw-btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+.sw-btn-studio {
+  background: rgba(234, 30, 28, 0.1);
+  color: #ea1e1c;
+  border: 1px solid rgba(234, 30, 28, 0.2);
+}
+
+.sw-btn-studio:hover {
+  background: #ea1e1c;
+  color: #ffffff;
+}
