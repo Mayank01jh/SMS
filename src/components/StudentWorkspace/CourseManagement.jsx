@@ -1,361 +1,421 @@
 import React, { useState, useEffect } from 'react';
-import { api, getCurrentRole } from '../../lib/api';
+import { api } from '../../lib/api';
 import AssignmentDetailModal from './AssignmentDetailModal';
+import SubmissionModal from './SubmissionModal';
+import EvaluationModal from './EvaluationModal';
 import CreateAssignmentModal from './CreateAssignmentModal';
 
 export default function CourseManagement({ onOpenStudio, onNavigate }) {
   const [courses, setCourses] = useState([]);
   const [selectedCourse, setSelectedCourse] = useState(null);
-  const [courseDetails, setCourseDetails] = useState(null);
-  const [showCreateCourse, setShowCreateCourse] = useState(false);
-  const [showCreateAssignment, setShowCreateAssignment] = useState(false);
-  const [selectedAssignment, setSelectedAssignment] = useState(null);
-  const currentRole = getCurrentRole();
-  const isInstructorOrAdmin = currentRole === 'instructor' || currentRole === 'administrator';
+  const [courseAssignments, setCourseAssignments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [departmentFilter, setDepartmentFilter] = useState('ALL');
+  const [termFilter, setTermFilter] = useState('Spring 2024');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  // New course form
-  const [newCode, setNewCode] = useState('');
-  const [newTitle, setNewTitle] = useState('');
-  const [newDepartment, setNewDepartment] = useState('Computer Science');
-  const [newCredits, setNewCredits] = useState(3);
-  const [newDescription, setNewDescription] = useState('');
+  // Modals
+  const [detailAssignment, setDetailAssignment] = useState(null);
+  const [submitAssignment, setSubmitAssignment] = useState(null);
+  const [evalAssignment, setEvalAssignment] = useState(null);
+  const [showCreateModal, setShowCreateModal] = useState(false);
+
+  const currentUser = api.getCurrentUser();
+  const isInstructorOrAdmin = currentUser.role === 'instructor' || currentUser.role === 'administrator';
 
   useEffect(() => {
     loadCourses();
   }, []);
 
   const loadCourses = async () => {
+    setLoading(true);
     try {
       const data = await api.getCourses();
-      setCourses(data || []);
-      if (data && data.length > 0 && !selectedCourse) {
-        loadCourseDetails(data[0].id);
+      setCourses(data);
+      if (data.length > 0 && !selectedCourse) {
+        selectCourse(data[0]);
       }
     } catch (err) {
-      console.error('Failed to load courses:', err);
+      console.error('Failed to load courses', err);
+    } finally {
+      setLoading(false);
     }
   };
 
-  const loadCourseDetails = async (id) => {
+  const selectCourse = async (course) => {
+    setSelectedCourse(course);
     try {
-      const details = await api.getCourseById(id);
-      setSelectedCourse(id);
-      setCourseDetails(details);
+      const assignData = await api.getAssignments({ course_id: course.id });
+      setCourseAssignments(assignData.assignments || []);
     } catch (err) {
-      console.error('Failed to load course details:', err);
+      console.error('Failed to load assignments for course', err);
     }
   };
 
-  const handleCreateCourse = async (e) => {
-    e.preventDefault();
-    try {
-      await api.createCourse({
-        course_code: newCode,
-        title: newTitle,
-        department: newDepartment,
-        credits: newCredits,
-        description: newDescription
-      });
-      setShowCreateCourse(false);
-      setNewCode('');
-      setNewTitle('');
-      setNewDescription('');
-      await loadCourses();
-    } catch (err) {
-      alert(err.message || 'Could not create course');
-    }
-  };
+  const departments = ['ALL', 'Computer Science', 'Physics', 'Mathematics', 'Chemistry', 'Biology'];
+
+  const filteredCourses = courses.filter((c) => {
+    const matchesDept = departmentFilter === 'ALL' || c.department === departmentFilter;
+    const matchesSearch =
+      c.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      c.code.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      c.instructor.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesDept && matchesSearch;
+  });
 
   return (
-    <div className="sw-container fade-in">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 20 }}>
+    <div className="p-8 max-w-7xl mx-auto space-y-8 animate-fadeIn">
+      {/* Top Banner / Breadcrumb & Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <h1 style={{ fontSize: 24, fontWeight: 800, color: '#0f172a', margin: '0 0 4px 0' }}>
-            Course Management & Academic Curriculum
-          </h1>
-          <p style={{ fontSize: 14, color: '#64748b', margin: 0 }}>
-            Manage active courses, inspect syllabus progress, and view course-wise assignments.
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+            <span>Academic Curriculum</span>
+            <span>/</span>
+            <span className="text-[#ea1e1c]">Course Management</span>
+          </div>
+          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Active Academic Courses</h1>
+          <p className="text-sm text-slate-500 mt-1">
+            Browse enrolled courses, track syllabus milestones, view course-wise assignments and launch Document Studio.
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="flex items-center gap-3">
           {isInstructorOrAdmin && (
             <button
-              className="sw-btn sw-btn-primary"
-              onClick={() => setShowCreateCourse(true)}
+              onClick={() => setShowCreateModal(true)}
+              className="px-4 py-2.5 bg-[#ea1e1c] hover:bg-[#c91816] text-white text-sm font-semibold rounded-xl shadow-sm flex items-center gap-2 transition"
             >
-              <span className="material-symbols-outlined" style={{ fontSize: 18 }}>add</span>
-              Add New Course
+              <span className="material-symbols-outlined text-lg">add_circle</span>
+              New Assignment
             </button>
           )}
           <button
-            className="sw-btn sw-btn-secondary"
-            onClick={() => onNavigate && onNavigate('dashboard')}
+            onClick={() => onOpenStudio && onOpenStudio()}
+            className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold rounded-xl flex items-center gap-2 transition"
           >
-            ← Back to Dashboard
+            <span className="material-symbols-outlined text-lg">edit_note</span>
+            Document Studio
           </button>
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 20, alignItems: 'start' }}>
-        {/* Left Column: Course Listing */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <h3 style={{ fontSize: 15, fontWeight: 700, color: '#334155', margin: 0 }}>Enrolled Courses ({courses.length})</h3>
-          {courses.map(course => {
-            const isSelected = selectedCourse === course.id;
-            return (
-              <div
-                key={course.id}
-                onClick={() => loadCourseDetails(course.id)}
-                style={{
-                  background: isSelected ? '#fffafa' : '#ffffff',
-                  border: isSelected ? '2px solid #ea1e1c' : '1px solid #e2e8f0',
-                  borderRadius: 12,
-                  padding: 16,
-                  cursor: 'pointer',
-                  boxShadow: isSelected ? '0 4px 12px rgba(234,30,28,0.1)' : '0 1px 3px rgba(0,0,0,0.03)',
-                  transition: 'all 0.15s ease'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                  <span style={{ fontWeight: 800, color: '#0076cc', background: '#e0f2fe', padding: '2px 8px', borderRadius: 4, fontSize: 12 }}>
-                    {course.course_code}
-                  </span>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: '#16a34a', background: '#dcfce7', padding: '2px 6px', borderRadius: 4 }}>
-                    {course.credits} Credits
-                  </span>
-                </div>
-                <h4 style={{ fontSize: 14, fontWeight: 700, color: '#0f172a', margin: '4px 0 6px 0' }}>
-                  {course.title}
-                </h4>
-                <div style={{ fontSize: 12, color: '#64748b', marginBottom: 10 }}>
-                  Instructor: {course.instructor_name}
-                </div>
-
-                {/* Progress bar */}
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#475569', marginBottom: 4, fontWeight: 600 }}>
-                    <span>Syllabus Progress</span>
-                    <span>{course.progress || 0}%</span>
-                  </div>
-                  <div style={{ width: '100%', height: 6, background: '#e2e8f0', borderRadius: 9999, overflow: 'hidden' }}>
-                    <div style={{ width: `${course.progress || 0}%`, height: '100%', background: '#ea1e1c', borderRadius: 9999 }} />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+      {/* Filter Deck */}
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-2 overflow-x-auto py-1">
+          {departments.map((dept) => (
+            <button
+              key={dept}
+              onClick={() => setDepartmentFilter(dept)}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+                departmentFilter === dept
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'bg-slate-50 hover:bg-slate-100 text-slate-600'
+              }`}
+            >
+              {dept}
+            </button>
+          ))}
         </div>
 
-        {/* Right Column: Course Details & Course-wise Assignments */}
-        {courseDetails ? (
-          <div style={{ background: '#ffffff', borderRadius: 12, border: '1px solid #e2e8f0', padding: 24, boxShadow: '0 1px 3px rgba(0,0,0,0.03)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
-              <div>
-                <span style={{ fontWeight: 800, color: '#0076cc', background: '#e0f2fe', padding: '3px 10px', borderRadius: 6, fontSize: 13 }}>
-                  {courseDetails.course_code}
-                </span>
-                <h2 style={{ fontSize: 20, fontWeight: 800, color: '#0f172a', margin: '8px 0 4px 0' }}>
-                  {courseDetails.title}
-                </h2>
-                <div style={{ fontSize: 13, color: '#64748b' }}>
-                  {courseDetails.department} • {courseDetails.semester} • {courseDetails.instructor_name} ({courseDetails.instructor_email})
-                </div>
-              </div>
-
-              {isInstructorOrAdmin && (
-                <button
-                  className="sw-btn sw-btn-primary"
-                  onClick={() => setShowCreateAssignment(true)}
-                >
-                  <span className="material-symbols-outlined" style={{ fontSize: 16 }}>add_task</span>
-                  Add Assignment
-                </button>
-              )}
-            </div>
-
-            {/* Course Description */}
-            <div style={{ background: '#f8fafc', padding: 14, borderRadius: 10, border: '1px solid #e2e8f0', marginBottom: 20 }}>
-              <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b', marginBottom: 4 }}>
-                Course Overview & Objectives
-              </div>
-              <p style={{ fontSize: 13, color: '#334155', lineHeight: 1.6, margin: 0 }}>
-                {courseDetails.description || 'Comprehensive university curriculum.'}
-              </p>
-            </div>
-
-            {/* Course-wise Assignments */}
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                <h3 style={{ fontSize: 16, fontWeight: 700, color: '#1e293b', margin: 0 }}>
-                  Course Assignments ({courseDetails.assignments?.length || 0})
-                </h3>
-              </div>
-
-              {courseDetails.assignments && courseDetails.assignments.length > 0 ? (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {courseDetails.assignments.map(assign => (
-                    <div
-                      key={assign.id}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        padding: '12px 16px',
-                        background: '#f8fafc',
-                        borderRadius: 8,
-                        border: '1px solid #e2e8f0'
-                      }}
-                    >
-                      <div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                          <span className={`sw-badge sw-badge-${assign.status_id}`}>
-                            {assign.status_id?.replace('_', ' ')}
-                          </span>
-                          <span style={{ fontWeight: 700, color: '#0f172a', fontSize: 14 }}>
-                            {assign.title}
-                          </span>
-                        </div>
-                        <div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>
-                          {assign.topic} • Total: {assign.total_marks} pts • Due: {new Date(assign.deadline?.due_date || Date.now()).toLocaleDateString()}
-                        </div>
-                      </div>
-
-                      <div style={{ display: 'flex', gap: 8 }}>
-                        <button
-                          className="sw-btn sw-btn-secondary"
-                          onClick={() => setSelectedAssignment(assign)}
-                        >
-                          View Details
-                        </button>
-                        <button
-                          className="sw-btn sw-btn-studio"
-                          onClick={() => onOpenStudio({
-                            assignmentId: assign.id,
-                            title: `${assign.title} (Annotated)`
-                          })}
-                        >
-                          <span className="material-symbols-outlined" style={{ fontSize: 15 }}>edit_document</span>
-                          Studio
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div style={{ padding: 24, textAlign: 'center', color: '#64748b', background: '#f8fafc', borderRadius: 8 }}>
-                  No assignments posted for this course yet.
-                </div>
-              )}
-            </div>
+        <div className="flex items-center gap-3 w-full md:w-auto">
+          <div className="relative flex-1 md:w-64">
+            <span className="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-sm">search</span>
+            <input
+              type="text"
+              placeholder="Search code, title, prof..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ea1e1c]/20 focus:border-[#ea1e1c]"
+            />
           </div>
-        ) : (
-          <div style={{ padding: 40, textAlign: 'center', color: '#64748b', background: '#ffffff', borderRadius: 12, border: '1px solid #e2e8f0' }}>
-            Select a course to view details and assignments.
-          </div>
-        )}
+          <select
+            value={termFilter}
+            onChange={(e) => setTermFilter(e.target.value)}
+            className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#ea1e1c]"
+          >
+            <option>Spring 2024</option>
+            <option>Fall 2023</option>
+            <option>Summer 2024</option>
+          </select>
+        </div>
       </div>
 
-      {/* Create Course Modal */}
-      {showCreateCourse && (
-        <div className="sw-modal-backdrop" onClick={() => setShowCreateCourse(false)}>
-          <div className="sw-modal" onClick={e => e.stopPropagation()}>
-            <h2 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 16px 0', color: '#0f172a' }}>
-              Create New University Course
-            </h2>
-            <form onSubmit={handleCreateCourse}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 12, marginBottom: 12 }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>Course Code:</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. CS-401"
-                    value={newCode}
-                    onChange={e => setNewCode(e.target.value)}
-                    required
-                    style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #cbd5e1', fontSize: 13, boxSizing: 'border-box' }}
-                  />
-                </div>
-                <div>
-                  <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>Course Title:</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Distributed Consensus Systems"
-                    value={newTitle}
-                    onChange={e => setNewTitle(e.target.value)}
-                    required
-                    style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #cbd5e1', fontSize: 13, boxSizing: 'border-box' }}
-                  />
-                </div>
-              </div>
+      {/* Main Grid: Courses Left (7 cols) + Selected Course Inspector Right (5 cols) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left: Course Cards Grid */}
+        <div className="lg:col-span-7 space-y-4">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 px-1">
+            <span>COURSES ({filteredCourses.length})</span>
+            <span>Click to inspect assignments & syllabus</span>
+          </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 12, marginBottom: 12 }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>Department:</label>
-                  <input
-                    type="text"
-                    value={newDepartment}
-                    onChange={e => setNewDepartment(e.target.value)}
-                    style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #cbd5e1', fontSize: 13, boxSizing: 'border-box' }}
-                  />
-                </div>
-                <div>
-                  <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>Credits:</label>
-                  <input
-                    type="number"
-                    min="1"
-                    max="6"
-                    value={newCredits}
-                    onChange={e => setNewCredits(e.target.value)}
-                    style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #cbd5e1', fontSize: 13, boxSizing: 'border-box' }}
-                  />
-                </div>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filteredCourses.map((course) => {
+              const isSelected = selectedCourse?.id === course.id;
+              return (
+                <div
+                  key={course.id}
+                  onClick={() => selectCourse(course)}
+                  className={`cursor-pointer rounded-2xl p-5 border transition-all text-left relative overflow-hidden group ${
+                    isSelected
+                      ? 'bg-white border-[#ea1e1c] ring-2 ring-[#ea1e1c]/15 shadow-md'
+                      : 'bg-white border-slate-200/80 hover:border-slate-300 hover:shadow-xs'
+                  }`}
+                >
+                  <div className="flex items-start justify-between mb-3">
+                    <span
+                      className="inline-block text-[11px] font-bold px-2.5 py-1 rounded-md tracking-wider uppercase"
+                      style={{
+                        backgroundColor: course.color ? `${course.color}15` : '#ea1e1c15',
+                        color: course.color || '#ea1e1c',
+                      }}
+                    >
+                      {course.code}
+                    </span>
+                    <span className="text-xs text-slate-400 font-medium">{course.credits || 4} Credits</span>
+                  </div>
 
-              <div style={{ marginBottom: 16 }}>
-                <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>Description:</label>
-                <textarea
-                  rows={3}
-                  value={newDescription}
-                  onChange={e => setNewDescription(e.target.value)}
-                  placeholder="Outline syllabus, key topics, prerequisites..."
-                  style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #cbd5e1', fontSize: 13, boxSizing: 'border-box' }}
-                />
-              </div>
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-[#ea1e1c] transition-colors line-clamp-1 mb-1">
+                    {course.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 flex items-center gap-1.5 mb-4">
+                    <span className="material-symbols-outlined text-sm text-slate-400">person</span>
+                    {course.instructor}
+                  </p>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-                <button type="button" className="sw-btn sw-btn-secondary" onClick={() => setShowCreateCourse(false)}>
-                  Cancel
-                </button>
-                <button type="submit" className="sw-btn sw-btn-primary">
-                  Create Course
-                </button>
-              </div>
-            </form>
+                  {/* Progress bar */}
+                  <div className="space-y-1.5 pt-2 border-t border-slate-100">
+                    <div className="flex justify-between text-[11px] font-semibold text-slate-600">
+                      <span>Curriculum Progress</span>
+                      <span className="text-slate-900 font-bold">{course.progress || 65}%</span>
+                    </div>
+                    <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-500"
+                        style={{
+                          width: `${course.progress || 65}%`,
+                          backgroundColor: course.color || '#ea1e1c',
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mt-4 pt-3 flex items-center justify-between text-xs text-slate-500 border-t border-slate-50">
+                    <span className="flex items-center gap-1">
+                      <span className="material-symbols-outlined text-sm text-slate-400">assignment</span>
+                      {course.assignment_count || 4} assignments
+                    </span>
+                    <span className="text-xs font-semibold text-[#ea1e1c] group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
+                      View <span className="material-symbols-outlined text-sm">chevron_right</span>
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
-      )}
 
-      {/* Create Assignment Modal for this Course */}
-      {showCreateAssignment && (
-        <CreateAssignmentModal
-          initialCourseId={selectedCourse}
-          onClose={() => setShowCreateAssignment(false)}
-          onSuccess={async () => {
-            setShowCreateAssignment(false);
-            if (selectedCourse) await loadCourseDetails(selectedCourse);
+        {/* Right: Course Details & Assignments Inspector */}
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-6 sticky top-24">
+          {selectedCourse ? (
+            <>
+              {/* Header */}
+              <div className="border-b border-slate-100 pb-5">
+                <div className="flex items-center justify-between mb-2">
+                  <span
+                    className="text-xs font-bold px-2.5 py-0.5 rounded uppercase"
+                    style={{
+                      backgroundColor: selectedCourse.color ? `${selectedCourse.color}15` : '#ea1e1c15',
+                      color: selectedCourse.color || '#ea1e1c',
+                    }}
+                  >
+                    {selectedCourse.code}
+                  </span>
+                  <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                    {selectedCourse.department || 'Academic'}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-slate-900">{selectedCourse.title}</h2>
+                <p className="text-xs text-slate-500 mt-1 flex items-center gap-2">
+                  <span className="flex items-center gap-1">
+                    <span className="material-symbols-outlined text-sm text-slate-400">school</span>
+                    {selectedCourse.instructor}
+                  </span>
+                  <span>•</span>
+                  <span>{selectedCourse.term || 'Spring 2024'}</span>
+                </p>
+                {selectedCourse.description && (
+                  <p className="text-xs text-slate-600 mt-3 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+                    {selectedCourse.description}
+                  </p>
+                )}
+              </div>
+
+              {/* Course-wise Assignments */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Course Assignments ({courseAssignments.length})
+                  </h4>
+                  {isInstructorOrAdmin && (
+                    <button
+                      onClick={() => setShowCreateModal(true)}
+                      className="text-xs text-[#ea1e1c] font-semibold hover:underline flex items-center gap-1"
+                    >
+                      <span className="material-symbols-outlined text-sm">add</span> Add
+                    </button>
+                  )}
+                </div>
+
+                {courseAssignments.length === 0 ? (
+                  <div className="text-center py-8 text-xs text-slate-400 bg-slate-50 rounded-xl">
+                    No assignments found for this course.
+                  </div>
+                ) : (
+                  <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+                    {courseAssignments.map((assign) => (
+                      <div
+                        key={assign.id}
+                        className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/50 hover:bg-slate-50 hover:border-slate-200 transition text-left space-y-2"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <h5 className="text-xs font-bold text-slate-900 line-clamp-1">{assign.title}</h5>
+                          <span
+                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full capitalize whitespace-nowrap ${
+                              assign.status === 'evaluated'
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                : assign.status === 'submitted'
+                                ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                : assign.status === 'overdue'
+                                ? 'bg-red-50 text-red-700 border border-red-200'
+                                : 'bg-amber-50 text-amber-700 border border-amber-200'
+                            }`}
+                          >
+                            {assign.status.replace('_', ' ')}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center justify-between text-[11px] text-slate-500">
+                          <span className="flex items-center gap-1">
+                            <span className="material-symbols-outlined text-xs">calendar_today</span>
+                            Due {new Date(assign.due_date).toLocaleDateString()}
+                          </span>
+                          <span className="font-semibold text-slate-700">{assign.total_points} pts</span>
+                        </div>
+
+                        {/* Action buttons */}
+                        <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between gap-2">
+                          <button
+                            onClick={() => setDetailAssignment(assign)}
+                            className="text-[11px] font-semibold text-slate-700 hover:text-[#ea1e1c] transition"
+                          >
+                            View Details
+                          </button>
+
+                          <div className="flex items-center gap-1.5">
+                            {assign.attachments && assign.attachments.length > 0 && (
+                              <button
+                                onClick={() =>
+                                  onOpenStudio &&
+                                  onOpenStudio({
+                                    imageUrl: assign.attachments[0].file_url,
+                                    title: `${assign.title} - Annotation`,
+                                    assignmentId: assign.id,
+                                  })
+                                }
+                                title="Open in Document Studio"
+                                className="px-2 py-1 bg-white border border-slate-200 hover:border-[#ea1e1c] hover:text-[#ea1e1c] rounded-md text-[10px] font-semibold text-slate-700 flex items-center gap-1 transition"
+                              >
+                                <span className="material-symbols-outlined text-xs">edit_note</span>
+                                Studio
+                              </button>
+                            )}
+
+                            {currentUser.role === 'student' && (
+                              <button
+                                onClick={() => setSubmitAssignment(assign)}
+                                className="px-2 py-1 bg-[#ea1e1c] hover:bg-[#c91816] text-white rounded-md text-[10px] font-semibold transition"
+                              >
+                                {assign.status === 'submitted' || assign.status === 'evaluated'
+                                  ? 'Resubmit'
+                                  : 'Submit'}
+                              </button>
+                            )}
+
+                            {isInstructorOrAdmin && (
+                              <button
+                                onClick={() => setEvalAssignment(assign)}
+                                className="px-2 py-1 bg-slate-900 hover:bg-black text-white rounded-md text-[10px] font-semibold transition"
+                              >
+                                Evaluate
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="text-center py-16 text-slate-400">
+              <span className="material-symbols-outlined text-4xl mb-2 text-slate-300">school</span>
+              <p className="text-xs">Select a course to view details and assignments.</p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Modals */}
+      {detailAssignment && (
+        <AssignmentDetailModal
+          assignment={detailAssignment}
+          onClose={() => setDetailAssignment(null)}
+          onOpenStudio={onOpenStudio}
+          onSubmit={() => {
+            const a = detailAssignment;
+            setDetailAssignment(null);
+            setSubmitAssignment(a);
+          }}
+          onEvaluate={() => {
+            const a = detailAssignment;
+            setDetailAssignment(null);
+            setEvalAssignment(a);
           }}
         />
       )}
 
-      {selectedAssignment && (
-        <AssignmentDetailModal
-          assignment={selectedAssignment}
-          currentRole={currentRole}
-          onClose={() => setSelectedAssignment(null)}
-          onOpenStudio={onOpenStudio}
-          onOpenSubmit={() => {}}
-          onOpenEvaluate={() => {}}
+      {submitAssignment && (
+        <SubmissionModal
+          assignment={submitAssignment}
+          onClose={() => setSubmitAssignment(null)}
+          onSubmitted={() => {
+            setSubmitAssignment(null);
+            if (selectedCourse) selectCourse(selectedCourse);
+          }}
+        />
+      )}
+
+      {evalAssignment && (
+        <EvaluationModal
+          assignment={evalAssignment}
+          onClose={() => setEvalAssignment(null)}
+          onEvaluated={() => {
+            setEvalAssignment(null);
+            if (selectedCourse) selectCourse(selectedCourse);
+          }}
+        />
+      )}
+
+      {showCreateModal && (
+        <CreateAssignmentModal
+          onClose={() => setShowCreateModal(false)}
+          onCreated={() => {
+            setShowCreateModal(false);
+            if (selectedCourse) selectCourse(selectedCourse);
+          }}
+          initialCourseId={selectedCourse?.id}
         />
       )}
     </div>
